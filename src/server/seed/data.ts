@@ -238,6 +238,11 @@ export const SAMPLE_BUNDLES = [
   },
 ];
 
+/** Generated placeholder image for a sample product or bundle, served from public/samples. */
+export function sampleImagePath(slug: string): string {
+  return `/samples/${slug}.webp`;
+}
+
 export const SAMPLE_COUPON = {
   code: "WELCOME10",
   type: "percent" as const,

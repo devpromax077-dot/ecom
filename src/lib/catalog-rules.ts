@@ -36,7 +36,13 @@ export function publishProblems(product: PublishableProduct): string[] {
   return problems;
 }
 
-/** Shopper-facing images: uploaded files, or https URLs from an external store. */
+/**
+ * Shopper-facing images: uploaded files, generated sample placeholders in /public/samples,
+ * or https URLs from an external store.
+ */
 export function isAllowedImageUrl(value: string): boolean {
-  return value.startsWith("/uploads/") || value.startsWith("https://");
+  if (value.includes("..")) return false;
+  return (
+    value.startsWith("/uploads/") || value.startsWith("/samples/") || value.startsWith("https://")
+  );
 }

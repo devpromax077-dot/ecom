@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   Coupon,
@@ -8,7 +10,8 @@ import {
   Order,
 } from "@/server/models";
 import { seedSampleData } from "@/server/seed";
-import { SAMPLE_BUNDLES, SAMPLE_PRODUCTS } from "@/server/seed/data";
+import { SAMPLE_BUNDLES, SAMPLE_PRODUCTS, sampleImagePath } from "@/server/seed/data";
+import { isAllowedImageUrl } from "@/lib/catalog-rules";
 import { placeOrder } from "@/server/services/orders";
 import { connectTestDb, disconnectTestDb, resetTestDb } from "./db";
 
@@ -66,6 +69,36 @@ describe("sample seed", () => {
     const coupon = await Coupon.findOne({ code: "WELCOME10" }).lean();
     expect(coupon?.isSample).toBe(true);
     expect(coupon?.active).toBe(true);
+  });
+
+  it("gives every sample product and bundle a placeholder image that exists on disk", async () => {
+    await seedSampleData();
+
+    const samples = await Product.find({ isSample: true }).lean();
+    expect(samples).toHaveLength(SAMPLE_PRODUCTS.length + SAMPLE_BUNDLES.length);
+    for (const product of samples) {
+      expect(product.images).toEqual([sampleImagePath(product.slug)]);
+      expect(isAllowedImageUrl(product.images[0] ?? "")).toBe(true);
+      expect(existsSync(path.join(process.cwd(), "public", product.images[0] ?? ""))).toBe(true);
+    }
+  });
+
+  it("adds placeholder images to sample products seeded before images existed, keeping admin edits", async () => {
+    await seedSampleData();
+    await Product.updateOne({ slug: "niacinamide-serum" }, { $set: { images: [] } });
+    await Product.updateOne(
+      { slug: "daily-gel-moisturiser" },
+      { $set: { images: ["https://cdn.example.com/own-photo.jpg"] } },
+    );
+
+    await seedSampleData();
+
+    expect((await Product.findOne({ slug: "niacinamide-serum" }).lean())?.images).toEqual([
+      sampleImagePath("niacinamide-serum"),
+    ]);
+    expect((await Product.findOne({ slug: "daily-gel-moisturiser" }).lean())?.images).toEqual([
+      "https://cdn.example.com/own-photo.jpg",
+    ]);
   });
 
   it("links bundle components to the products they name", async () => {

@@ -249,7 +249,7 @@ async function nextOrderNumber(session: ClientSession): Promise<string> {
   const counter = await Counter.findByIdAndUpdate(
     "order",
     { $inc: { seq: 1 } },
-    { upsert: true, new: true, session },
+    { upsert: true, returnDocument: "after", session },
   );
   return `LS-${String(counter?.seq ?? 1).padStart(6, "0")}`;
 }

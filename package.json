@@ -14,7 +14,8 @@
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "test:unit": "vitest run --config vitest.config.mts tests/unit",
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
-    "db:create-admin": "tsx --env-file=.env.local scripts/create-admin.ts"
+    "db:create-admin": "tsx --env-file=.env.local scripts/create-admin.ts",
+    "images:samples": "tsx scripts/generate-sample-images.ts"
   },
   "dependencies": {
     "@fontsource/hanken-grotesk": "^6.0.0",
@@ -40,6 +41,7 @@
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",

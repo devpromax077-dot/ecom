@@ -76,12 +76,18 @@ describe("publishProblems", () => {
 });
 
 describe("isAllowedImageUrl", () => {
-  it("accepts uploads and https links only", () => {
+  it("accepts uploads, sample placeholders and https links only", () => {
     expect(isAllowedImageUrl("/uploads/2026/a.jpg")).toBe(true);
+    expect(isAllowedImageUrl("/samples/niacinamide-serum.webp")).toBe(true);
     expect(isAllowedImageUrl("https://cdn.example.com/a.jpg")).toBe(true);
     expect(isAllowedImageUrl("http://cdn.example.com/a.jpg")).toBe(false);
     expect(isAllowedImageUrl("javascript:alert(1)")).toBe(false);
     expect(isAllowedImageUrl("/etc/passwd")).toBe(false);
+  });
+
+  it("refuses paths that climb out of the image folders", () => {
+    expect(isAllowedImageUrl("/samples/../../secrets.env")).toBe(false);
+    expect(isAllowedImageUrl("/uploads/../.env.local")).toBe(false);
   });
 });
 

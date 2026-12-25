@@ -14,7 +14,19 @@ import {
   SAMPLE_COUPON,
   SAMPLE_PRODUCTS,
   SAMPLE_SETTINGS,
+  sampleImagePath,
 } from "./data";
+
+/**
+ * Gives a sample product seeded before images existed its placeholder image. Only sample
+ * products with no images are touched, so admin edits are never overwritten.
+ */
+async function backfillSampleImages(slug: string) {
+  await Product.updateOne(
+    { slug, isSample: true, images: { $size: 0 } },
+    { $set: { images: [sampleImagePath(slug)] } },
+  );
+}
 
 export type SeedReport = {
   categories: number;
@@ -74,6 +86,7 @@ export async function seedSampleData(): Promise<SeedReport> {
     const existing = await Product.findOne({ slug: product.slug }).lean();
     if (existing) {
       productIds.set(product.slug, existing._id);
+      await backfillSampleImages(product.slug);
       continue;
     }
     const created = await Product.create({
@@ -89,6 +102,7 @@ export async function seedSampleData(): Promise<SeedReport> {
       routineStep: product.routineStep,
       stock: product.stock,
       variants: product.variants ?? [],
+      images: [sampleImagePath(product.slug)],
       featured: product.featured ?? false,
       bestseller: product.bestseller ?? false,
       status: "published",
@@ -101,7 +115,10 @@ export async function seedSampleData(): Promise<SeedReport> {
 
   for (const bundle of SAMPLE_BUNDLES) {
     const existing = await Product.findOne({ slug: bundle.slug }).lean();
-    if (existing) continue;
+    if (existing) {
+      await backfillSampleImages(bundle.slug);
+      continue;
+    }
     const bundleItems = bundle.components.map((component) => {
       const product = productIds.get(component.slug);
       if (!product)
@@ -119,6 +136,7 @@ export async function seedSampleData(): Promise<SeedReport> {
       collections: bundle.collections.map((slug) => collectionIds.get(slug)),
       bundleItems,
       stock: 0,
+      images: [sampleImagePath(bundle.slug)],
       status: "published",
       publishedAt: new Date(),
       isSample: true,

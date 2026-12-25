@@ -15,6 +15,12 @@ globalForMongoose.__mongooseCache = cache;
 export async function connectDb(): Promise<typeof mongoose> {
   if (cache.conn) return cache.conn;
 
+  // Reuse a connection that is already open (for example one set up by a test harness).
+  if (mongoose.connection.readyState === 1) {
+    cache.conn = mongoose;
+    return mongoose;
+  }
+
   cache.promise ??= mongoose.connect(getEnv().MONGODB_URI, {
     bufferCommands: false,
     maxPoolSize: 10,

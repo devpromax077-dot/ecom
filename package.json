@@ -8,13 +8,19 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --config vitest.config.mts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "test:unit": "vitest run --config vitest.config.mts tests/unit",
+    "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:create-admin": "tsx --env-file=.env.local scripts/create-admin.ts"
   },
   "dependencies": {
     "@fontsource/hanken-grotesk": "^6.0.0",
     "@fontsource/young-serif": "^6.0.0",
+    "better-auth": "^1.7.32",
+    "mongodb": "~7.9.1",
     "mongoose": "^9.13.6",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -30,10 +36,12 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "^10.2.0",
+    "mongodb-memory-server": "^12.1.0",
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }

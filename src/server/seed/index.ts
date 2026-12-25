@@ -1,0 +1,156 @@
+import {
+  Category,
+  Collection,
+  Coupon,
+  PaymentSettings,
+  Product,
+  ShippingSettings,
+  WebsiteSettings,
+} from "@/server/models";
+import {
+  SAMPLE_BUNDLES,
+  SAMPLE_CATEGORIES,
+  SAMPLE_COLLECTIONS,
+  SAMPLE_COUPON,
+  SAMPLE_PRODUCTS,
+  SAMPLE_SETTINGS,
+} from "./data";
+
+export type SeedReport = {
+  categories: number;
+  collections: number;
+  products: number;
+  bundles: number;
+  coupons: number;
+  settings: number;
+};
+
+/**
+ * Inserts sample content that is not already present, matched by slug or code.
+ * Safe to run repeatedly: existing documents are left untouched, so admin edits survive.
+ */
+export async function seedSampleData(): Promise<SeedReport> {
+  const report: SeedReport = {
+    categories: 0,
+    collections: 0,
+    products: 0,
+    bundles: 0,
+    coupons: 0,
+    settings: 0,
+  };
+
+  const categoryIds = new Map<string, unknown>();
+  for (const category of SAMPLE_CATEGORIES) {
+    const existing = await Category.findOne({ slug: category.slug }).lean();
+    if (existing) {
+      categoryIds.set(category.slug, existing._id);
+      continue;
+    }
+    const created = await Category.create(category);
+    categoryIds.set(category.slug, created._id);
+    report.categories += 1;
+  }
+
+  const collectionIds = new Map<string, unknown>();
+  for (const collection of SAMPLE_COLLECTIONS) {
+    const existing = await Collection.findOne({ slug: collection.slug }).lean();
+    if (existing) {
+      collectionIds.set(collection.slug, existing._id);
+      continue;
+    }
+    const created = await Collection.create({
+      name: collection.name,
+      slug: collection.slug,
+      kind: collection.kind,
+      rule: "manual",
+      description: "",
+    });
+    collectionIds.set(collection.slug, created._id);
+    report.collections += 1;
+  }
+
+  const productIds = new Map<string, unknown>();
+  for (const product of SAMPLE_PRODUCTS) {
+    const existing = await Product.findOne({ slug: product.slug }).lean();
+    if (existing) {
+      productIds.set(product.slug, existing._id);
+      continue;
+    }
+    const created = await Product.create({
+      name: product.name,
+      slug: product.slug,
+      sku: product.sku,
+      shortDescription: "Placeholder copy. Replace before launch.",
+      description: "Placeholder description for store setup. Replace with approved product copy.",
+      regularPrice: product.regularPrice,
+      salePrice: product.salePrice ?? null,
+      category: categoryIds.get(product.category),
+      collections: product.collections.map((slug) => collectionIds.get(slug)),
+      routineStep: product.routineStep,
+      stock: product.stock,
+      variants: product.variants ?? [],
+      featured: product.featured ?? false,
+      bestseller: product.bestseller ?? false,
+      status: "published",
+      publishedAt: new Date(),
+      isSample: true,
+    });
+    productIds.set(product.slug, created._id);
+    report.products += 1;
+  }
+
+  for (const bundle of SAMPLE_BUNDLES) {
+    const existing = await Product.findOne({ slug: bundle.slug }).lean();
+    if (existing) continue;
+    const bundleItems = bundle.components.map((component) => {
+      const product = productIds.get(component.slug);
+      if (!product)
+        throw new Error(`Bundle ${bundle.slug} references unknown product ${component.slug}`);
+      return { product, quantity: component.quantity };
+    });
+    await Product.create({
+      name: bundle.name,
+      slug: bundle.slug,
+      sku: bundle.sku,
+      shortDescription: "Placeholder bundle. Replace before launch.",
+      regularPrice: bundle.regularPrice,
+      salePrice: bundle.salePrice,
+      category: categoryIds.get(bundle.category),
+      collections: bundle.collections.map((slug) => collectionIds.get(slug)),
+      bundleItems,
+      stock: 0,
+      status: "published",
+      publishedAt: new Date(),
+      isSample: true,
+    });
+    report.bundles += 1;
+  }
+
+  const coupon = await Coupon.updateOne(
+    { code: SAMPLE_COUPON.code },
+    { $setOnInsert: SAMPLE_COUPON },
+    { upsert: true },
+  );
+  report.coupons += coupon.upsertedCount;
+
+  const settings = [
+    await WebsiteSettings.updateOne(
+      { key: "default" },
+      { $setOnInsert: { key: "default", ...SAMPLE_SETTINGS.website } },
+      { upsert: true },
+    ),
+    await ShippingSettings.updateOne(
+      { key: "default" },
+      { $setOnInsert: { key: "default", ...SAMPLE_SETTINGS.shipping } },
+      { upsert: true },
+    ),
+    await PaymentSettings.updateOne(
+      { key: "default" },
+      { $setOnInsert: { key: "default", ...SAMPLE_SETTINGS.payment } },
+      { upsert: true },
+    ),
+  ];
+  report.settings = settings.reduce((sum, result) => sum + result.upsertedCount, 0);
+
+  return report;
+}

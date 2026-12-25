@@ -13,6 +13,7 @@ export const envSchema = z.object({
       (value) => value.startsWith("mongodb://") || value.startsWith("mongodb+srv://"),
       "MONGODB_URI must start with mongodb:// or mongodb+srv://",
     ),
+  BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET must be at least 32 characters"),
   NEXT_PUBLIC_SITE_URL: z
     .url({ message: "NEXT_PUBLIC_SITE_URL must be an absolute URL" })
     .default("http://localhost:3000"),

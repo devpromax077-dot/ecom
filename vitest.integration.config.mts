@@ -12,6 +12,8 @@ export default defineConfig({
     include: ["tests/integration/**/*.test.ts"],
     globalSetup: ["tests/integration/global-setup.ts"],
     environment: "node",
+    // Explicit pool: the default pool fails to find the runner when several files call inject().
+    pool: "forks",
     fileParallelism: false,
     testTimeout: 60_000,
     hookTimeout: 240_000,

@@ -26,6 +26,8 @@ async function main() {
     const db = mongoose.connection.db;
     if (!db) throw new Error("MongoDB connection has no database handle.");
     const auth = createAuth({ db, client: mongoose.connection.getClient(), secret, baseURL });
+    // Let Better Auth finish creating its indexes before the connection closes.
+    await auth.$context;
     const result = await ensureAdmin({ auth, db, email, password, name });
     const messages = {
       created: "Admin account created.",

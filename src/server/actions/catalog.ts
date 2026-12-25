@@ -1,7 +1,7 @@
 "use server";
 
 import "server-only";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { ZodError } from "zod";
 import { PRODUCT_STATUSES, type ProductStatus } from "@/lib/catalog-rules";
 import { AuthorizationError, requireAdmin } from "@/server/auth/guards";
@@ -72,6 +72,8 @@ async function run<T>(
   try {
     const parsed = parse();
     const data = await act(actorId, parsed);
+    // Shoppers see the change on their next request, not after the cache expires.
+    updateTag("catalog");
     revalidatePath("/admin", "layout");
     return { ok: true, data };
   } catch (error) {

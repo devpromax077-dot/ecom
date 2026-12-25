@@ -7,8 +7,10 @@ import "@fontsource/hanken-grotesk/600.css";
 import "@fontsource/hanken-grotesk/700.css";
 import "./globals.css";
 import { site } from "@/content/site";
+import { siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,

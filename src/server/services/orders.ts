@@ -3,22 +3,13 @@ import { normalizePkPhone } from "@/lib/phone";
 import {
   computeShipping,
   computeTotals,
-  DEFAULT_SHIPPING,
   effectiveUnitPrice,
   evaluateCoupon,
   type CouponRule,
-  type ShippingRule,
 } from "@/lib/pricing";
-import {
-  Counter,
-  Coupon,
-  Order,
-  Product,
-  ShippingSettings,
-  type OrderDoc,
-  type ProductDoc,
-} from "@/server/models";
+import { Counter, Coupon, Order, Product, type OrderDoc, type ProductDoc } from "@/server/models";
 import { OrderError } from "./errors";
+import { loadShippingRule } from "./shipping";
 import { connectionForTransactions } from "@/server/db/session";
 
 export const MAX_LINES = 50;
@@ -32,6 +23,8 @@ export type PlaceOrderInput = {
   address: { city: string; line1: string; postalCode?: string | null; notes?: string };
   lines: { productId: string; variantSku?: string | null; quantity: number }[];
   couponCode?: string | null;
+  /** The total the buyer saw. If the server now computes a different total, nothing is written. */
+  expectedTotal?: number | null;
   now?: Date;
 };
 
@@ -207,12 +200,12 @@ async function decrementStock(d: Deduction, session: ClientSession): Promise<voi
           _id: d.productId,
           variants: { $elemMatch: { sku: d.variantSku, stock: { $gte: d.quantity } } },
         },
-        { $inc: { "variants.$.stock": -d.quantity, soldCount: d.quantity } },
+        { $inc: { "variants.$.stock": -d.quantity } },
         { session },
       )
     : await Product.updateOne(
         { _id: d.productId, variants: { $size: 0 }, stock: { $gte: d.quantity } },
-        { $inc: { stock: -d.quantity, soldCount: d.quantity } },
+        { $inc: { stock: -d.quantity } },
         { session },
       );
 
@@ -252,13 +245,6 @@ async function nextOrderNumber(session: ClientSession): Promise<string> {
     { upsert: true, returnDocument: "after", session },
   );
   return `LS-${String(counter?.seq ?? 1).padStart(6, "0")}`;
-}
-
-async function shippingRule(session: ClientSession): Promise<ShippingRule> {
-  const settings = await ShippingSettings.findOne({ key: "default" }).session(session).lean();
-  return settings
-    ? { flatRate: settings.flatRate, freeThreshold: settings.freeThreshold ?? null }
-    : DEFAULT_SHIPPING;
 }
 
 /**
@@ -313,9 +299,20 @@ export async function placeOrder(input: PlaceOrderInput): Promise<OrderDoc> {
         couponResult = { discount: evaluated.discount, freeShipping: evaluated.freeShipping };
       }
 
-      const rule = await shippingRule(session);
+      const rule = await loadShippingRule(input.address.city, session);
       const shipping = computeShipping(subtotal, rule, couponResult.freeShipping);
       const totals = computeTotals({ subtotal, discount: couponResult.discount, shipping });
+      if (
+        input.expectedTotal !== undefined &&
+        input.expectedTotal !== null &&
+        input.expectedTotal !== totals.total
+      ) {
+        throw new OrderError(
+          "PRICE_CHANGED",
+          "Prices or delivery charges changed. Review your order and try again.",
+          { total: totals.total },
+        );
+      }
 
       for (const deduction of mergeDeductions(lines)) {
         await decrementStock(deduction, session);

@@ -7,7 +7,8 @@ export type OrderErrorCode =
   | "INVALID_BUNDLE"
   | "OUT_OF_STOCK"
   | "COUPON_INVALID"
-  | "INVALID_PHONE";
+  | "INVALID_PHONE"
+  | "PRICE_CHANGED";
 
 export class OrderError extends Error {
   readonly code: OrderErrorCode;

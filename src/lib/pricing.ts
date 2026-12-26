@@ -67,6 +67,19 @@ export function computeShipping(
   return rule.flatRate;
 }
 
+export type CityOverride = { city: string; flatRate: number };
+
+/** A city-specific flat rate replaces the default rate; the free-shipping threshold still applies. */
+export function resolveShippingRule(
+  base: ShippingRule,
+  overrides: CityOverride[],
+  city: string,
+): ShippingRule {
+  const wanted = city.trim().toLowerCase();
+  const match = overrides.find((override) => override.city.trim().toLowerCase() === wanted);
+  return match ? { ...base, flatRate: match.flatRate } : base;
+}
+
 export function computeTotals(input: { subtotal: number; discount: number; shipping: number }) {
   const total = Math.max(0, input.subtotal - input.discount + input.shipping);
   return { ...input, total };

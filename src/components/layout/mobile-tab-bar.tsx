@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { BagIcon, HeartIcon, HomeIcon, SearchIcon } from "./icons";
+import { CartLink } from "@/components/cart/cart-link";
+import { HomeIcon, SearchIcon, UserIcon } from "./icons";
 
 const items = [
   { label: "Home", href: "/", Icon: HomeIcon },
   { label: "Search", href: "/search", Icon: SearchIcon },
-  { label: "Wishlist", href: "/wishlist", Icon: HeartIcon },
-  { label: "Cart", href: "/cart", Icon: BagIcon },
+  { label: "Account", href: "/account", Icon: UserIcon },
 ];
 
 export function MobileTabBar() {
@@ -26,6 +26,9 @@ export function MobileTabBar() {
             </Link>
           </li>
         ))}
+        <li>
+          <CartLink variant="tab" />
+        </li>
       </ul>
     </nav>
   );

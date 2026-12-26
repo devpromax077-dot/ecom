@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { primaryNav, site } from "@/content/site";
 import { Container } from "@/components/ui/container";
-import { BagIcon, HeartIcon, SearchIcon, UserIcon } from "./icons";
+import { CartLink } from "@/components/cart/cart-link";
+import { SearchIcon, UserIcon } from "./icons";
 import { MobileNav } from "./mobile-nav";
 
 const iconLink =
@@ -42,18 +43,13 @@ export function SiteHeader() {
             <SearchIcon />
           </Link>
           <Link
-            href="/wishlist"
-            aria-label="Wishlist"
+            href="/account"
+            aria-label="Account"
             className={`${iconLink} hidden sm:inline-flex`}
           >
-            <HeartIcon />
-          </Link>
-          <Link href="/login" aria-label="Account" className={`${iconLink} hidden sm:inline-flex`}>
             <UserIcon />
           </Link>
-          <Link href="/cart" aria-label="Cart" className={`${iconLink} relative inline-flex`}>
-            <BagIcon />
-          </Link>
+          <CartLink />
         </div>
       </Container>
     </header>

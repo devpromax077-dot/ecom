@@ -97,6 +97,7 @@ export default async function ProductPage({ params }: Props) {
 
             <div className="mt-8">
               <PurchasePanel
+                productId={product.id}
                 variants={product.variants}
                 price={product.price}
                 compareAt={product.compareAt}

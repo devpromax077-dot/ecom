@@ -1,6 +1,8 @@
 import { Schema, type InferSchemaType, type Types } from "mongoose";
 import { defineModel } from "./helpers";
 
+import { ORDER_STATUSES } from "@/lib/order-rules";
+
 const { ObjectId } = Schema.Types;
 
 /** Customers are stored by Better Auth in the `user` collection, keyed by string id. */
@@ -40,20 +42,23 @@ const orderLineSchema = new Schema(
     unitPrice: { type: Number, required: true, min: 0, validate: Number.isInteger },
     quantity: { type: Number, required: true, min: 1, validate: Number.isInteger },
     lineTotal: { type: Number, required: true, min: 0, validate: Number.isInteger },
+    // The stock taken when the order was placed, so a cancellation puts back exactly that.
+    deductions: {
+      type: [
+        {
+          product: { type: ObjectId, ref: "Product", required: true },
+          variantSku: { type: String, default: null },
+          quantity: { type: Number, required: true, min: 1, validate: Number.isInteger },
+          _id: false,
+        },
+      ],
+      default: [],
+    },
   },
   { _id: false },
 );
 
-export const ORDER_STATUSES = [
-  "pending",
-  "confirmed",
-  "processing",
-  "shipped",
-  "delivered",
-  "cancelled",
-  "returned",
-  "refunded",
-] as const;
+export { ORDER_STATUSES };
 
 const orderSchema = new Schema(
   {
@@ -84,7 +89,14 @@ const orderSchema = new Schema(
     paymentStatus: { type: String, enum: ["unpaid", "paid", "refunded"], default: "unpaid" },
     status: { type: String, enum: ORDER_STATUSES, default: "pending" },
     history: {
-      type: [{ status: String, at: Date, note: { type: String, default: "" } }],
+      type: [
+        {
+          status: String,
+          at: Date,
+          note: { type: String, default: "" },
+          by: { type: String, default: null },
+        },
+      ],
       default: [],
     },
     shipment: {

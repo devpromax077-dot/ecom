@@ -349,6 +349,11 @@ export async function placeOrder(input: PlaceOrderInput): Promise<OrderDoc> {
               unitPrice: line.unitPrice,
               quantity: line.quantity,
               lineTotal: line.lineTotal,
+              deductions: line.deductions.map((d) => ({
+                product: d.productId,
+                variantSku: d.variantSku,
+                quantity: d.quantity,
+              })),
             })),
             subtotal: totals.subtotal,
             discount: totals.discount,

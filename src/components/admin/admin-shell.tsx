@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { SignOutButton } from "./sign-out-button";
 
 const NAV = [
+  { href: "/admin/orders", label: "Orders" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/collections", label: "Collections" },
@@ -12,7 +13,7 @@ const NAV = [
 export function AdminShell({ userName, children }: { userName: string; children: ReactNode }) {
   return (
     <div className="bg-surface min-h-dvh w-full min-w-0">
-      <header className="border-divider border-b bg-white">
+      <header className="border-divider border-b bg-white print:hidden">
         <Container className="flex flex-wrap items-center justify-between gap-3 py-3">
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/admin/products" className="text-ink font-display min-h-11 text-lg">

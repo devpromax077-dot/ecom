@@ -1,3 +1,4 @@
+import { seedContent } from "./content";
 import {
   Category,
   Collection,
@@ -35,6 +36,7 @@ export type SeedReport = {
   bundles: number;
   coupons: number;
   settings: number;
+  content: number;
 };
 
 /**
@@ -49,6 +51,7 @@ export async function seedSampleData(): Promise<SeedReport> {
     bundles: 0,
     coupons: 0,
     settings: 0,
+    content: 0,
   };
 
   const categoryIds = new Map<string, unknown>();
@@ -169,6 +172,8 @@ export async function seedSampleData(): Promise<SeedReport> {
     ),
   ];
   report.settings = settings.reduce((sum, result) => sum + result.upsertedCount, 0);
+  const content = await seedContent();
+  report.content = content.categories + content.posts + content.pages;
 
   return report;
 }

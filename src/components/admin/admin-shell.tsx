@@ -8,6 +8,9 @@ const NAV = [
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/collections", label: "Collections" },
+  { href: "/admin/blog", label: "Blog" },
+  { href: "/admin/pages", label: "Pages" },
+  { href: "/admin/messages", label: "Messages" },
 ] as const;
 
 export function AdminShell({ userName, children }: { userName: string; children: ReactNode }) {

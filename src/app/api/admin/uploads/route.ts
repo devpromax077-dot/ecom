@@ -6,6 +6,7 @@ const STATUS_BY_CODE = {
   TOO_LARGE: 413,
   UNSUPPORTED_TYPE: 415,
   NOT_CONFIGURED: 503,
+  UPLOAD_FAILED: 502,
 } as const;
 
 function fail(status: number, code: string, message: string) {

@@ -109,7 +109,10 @@ export async function ListingView(props: ListingViewProps) {
 
         <div className="mt-8">
           {result.items.length > 0 ? (
-            <ProductGrid products={result.items} />
+            <>
+              <h2 className="sr-only">Products</h2>
+              <ProductGrid products={result.items} />
+            </>
           ) : (
             <EmptyState title={props.emptyTitle}>
               {props.emptyHint ? <p>{props.emptyHint}</p> : null}

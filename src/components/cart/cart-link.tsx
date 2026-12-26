@@ -1,8 +1,13 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { BagIcon } from "@/components/layout/icons";
 import { useCart } from "@/components/cart/cart-provider";
+
+gsap.registerPlugin(useGSAP);
 
 /** Cart link with the item count. The count appears only after the browser cart has loaded. */
 export function CartLink({ variant = "header" }: { variant?: "header" | "tab" }) {
@@ -38,9 +43,27 @@ export function CartLink({ variant = "header" }: { variant?: "header" | "tab" })
   );
 }
 
+/** The badge pops whenever its count changes, which is the add-to-cart feedback. */
 function CountBadge({ children }: { children: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ref.current,
+          { scale: 0.5 },
+          { scale: 1, duration: 0.55, ease: "back.out(2.4)" },
+        );
+      });
+    },
+    { scope: ref, dependencies: [children] },
+  );
+
   return (
     <span
+      ref={ref}
       aria-hidden="true"
       className="bg-primary absolute -top-2 -right-2.5 grid min-w-5 place-items-center rounded-full px-1 text-[11px] leading-5 font-bold text-white"
     >

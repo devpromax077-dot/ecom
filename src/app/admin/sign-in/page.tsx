@@ -14,7 +14,7 @@ export default function AdminSignInPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   return (
-    <main className="bg-surface flex min-h-dvh items-center py-16">
+    <main id="main" className="bg-surface flex min-h-dvh items-center py-16">
       <Container className="max-w-md">
         <Suspense
           fallback={

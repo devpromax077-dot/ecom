@@ -52,7 +52,7 @@ export function MobileNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-white px-4 pt-4 pb-24 lg:hidden"
+          className="drawer-in fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-white px-4 pt-4 pb-24 lg:hidden"
         >
           <nav aria-label="Mobile">
             <ul className="divide-divider flex flex-col divide-y">

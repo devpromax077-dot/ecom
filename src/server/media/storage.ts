@@ -2,31 +2,12 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import {
-  ALLOWED_IMAGE_TYPES,
-  detectImageKind,
-  MAX_IMAGE_BYTES,
-  type ImageKind,
-} from "@/lib/image-type";
+import { ALLOWED_IMAGE_TYPES, detectImageKind, MAX_IMAGE_BYTES } from "@/lib/image-type";
+import { readCloudinaryConfig } from "@/lib/cloudinary-rules";
+import { cloudinaryStorage } from "./cloudinary";
+import { MediaError, type MediaStorage, type StoredImage } from "./errors";
 
-export type MediaErrorCode = "TOO_LARGE" | "UNSUPPORTED_TYPE" | "NOT_CONFIGURED";
-
-export class MediaError extends Error {
-  constructor(
-    readonly code: MediaErrorCode,
-    message: string,
-  ) {
-    super(message);
-    this.name = "MediaError";
-  }
-}
-
-export type StoredImage = { url: string };
-
-/** Where images live. The local adapter is for development; production needs a CDN adapter (Cloudinary, M8). */
-export interface MediaStorage {
-  put(bytes: Uint8Array, kind: ImageKind): Promise<StoredImage>;
-}
+export { MediaError, type MediaErrorCode, type MediaStorage, type StoredImage } from "./errors";
 
 const localStorage: MediaStorage = {
   async put(bytes, kind) {
@@ -39,7 +20,13 @@ const localStorage: MediaStorage = {
   },
 };
 
+/**
+ * Cloudinary when its three variables are set. Otherwise local disk in development, and an error in
+ * production, so a deployed site never writes uploads into its own build folder.
+ */
 export function getMediaStorage(): MediaStorage {
+  const cloudinary = readCloudinaryConfig(process.env);
+  if (cloudinary) return cloudinaryStorage(cloudinary);
   if (process.env.NODE_ENV === "production") {
     throw new MediaError("NOT_CONFIGURED", "Image storage is not configured for production yet.");
   }

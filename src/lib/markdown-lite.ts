@@ -96,6 +96,15 @@ export function plainText(source: string): string {
 }
 
 /** Average adult reading speed of about 200 words a minute, never less than one minute. */
+/** A search-result summary: plain text cut at a word boundary, with an ellipsis when shortened. */
+export function summarize(source: string, maxLength = 155): string {
+  const text = plainText(source);
+  if (text.length <= maxLength) return text;
+  const cut = text.slice(0, maxLength - 1);
+  const atWord = cut.slice(0, cut.lastIndexOf(" "));
+  return `${(atWord || cut).replace(/[\s,;:.-]+$/, "")}…`;
+}
+
 export function readingMinutes(source: string): number {
   const words = plainText(source).split(" ").filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));

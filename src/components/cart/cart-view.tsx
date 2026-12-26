@@ -67,6 +67,7 @@ export function CartView() {
               <li key={key} className="flex gap-4 py-6">
                 <Link
                   href={`/products/${line.slug}`}
+                  aria-label={line.name}
                   className="bg-surface rounded-control relative block size-24 shrink-0 overflow-hidden sm:size-28"
                 >
                   {line.image ? <StoreImage src={line.image} alt="" sizes="112px" /> : null}
@@ -158,11 +159,14 @@ export function CartView() {
               label="Delivery"
               value={pricing.shipping === 0 ? "Free" : formatPKR(pricing.shipping)}
             />
-            <p className="text-muted text-xs">Delivery is confirmed by city at checkout.</p>
-            <div className="border-divider border-t pt-3">
-              <Row label="Total" value={formatPKR(pricing.total)} strong />
-            </div>
+            <Row
+              label="Total"
+              value={formatPKR(pricing.total)}
+              strong
+              className="border-divider border-t pt-3"
+            />
           </dl>
+          <p className="text-muted text-xs">Delivery is confirmed by city at checkout.</p>
 
           <form onSubmit={onApplyCoupon} className="space-y-2">
             <label htmlFor="coupon" className="text-ink text-sm font-semibold">
@@ -226,9 +230,19 @@ export function CartView() {
   );
 }
 
-function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+function Row({
+  label,
+  value,
+  strong = false,
+  className = "",
+}: {
+  label: string;
+  value: string;
+  strong?: boolean;
+  className?: string;
+}) {
   return (
-    <div className="flex items-baseline justify-between gap-4">
+    <div className={`flex items-baseline justify-between gap-4 ${className}`}>
       <dt className={strong ? "text-ink font-semibold" : "text-muted"}>{label}</dt>
       <dd className={`tabular-nums ${strong ? "text-ink text-lg font-semibold" : "text-ink"}`}>
         {value}

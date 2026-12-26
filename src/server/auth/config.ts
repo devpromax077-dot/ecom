@@ -38,6 +38,17 @@ export function createAuth({ db, client, secret, baseURL }: AuthDeps) {
       expiresIn: 60 * 60 * 24 * 30,
       updateAge: 60 * 60 * 24,
     },
+    // Counted in the database, not in memory, so limits hold across serverless instances.
+    rateLimit: {
+      enabled: true,
+      window: 60,
+      max: 100,
+      storage: "database",
+      customRules: {
+        "/sign-in/email": { window: 15 * 60, max: 5 },
+        "/sign-up/email": { window: 60 * 60, max: 5 },
+      },
+    },
   });
 }
 

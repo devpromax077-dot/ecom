@@ -2,38 +2,38 @@
 
 Direction: **Routine-first.** The store's organising idea is the five-step routine (Cleanse, Tone, Treat, Moisturise, Protect). Shoppers see products as steps they can complete, not as an endless grid.
 
-Refuses the category default: no cream-and-terracotta palette, no serif-italic hero, no gradients or glass, no identical icon-card rows.
+Look: white and warm off-white, near-black buttons, crimson accents, square corners, large studio product shots on light grey. The layout follows a reference the owner chose; name, copy and images are our own.
 
 ## Colour
 
-| Token         | Hex                    | Role                                   |
-| ------------- | ---------------------- | -------------------------------------- |
-| primary       | #7A1E48                | buttons, links, brand mark             |
-| primary-hover | #63173B                | hover and pressed primary              |
-| ink           | #24131D                | headings and body text                 |
-| accent        | #F2B441                | ratings, offers (always with ink text) |
-| petal         | #F7E1E8                | step numbers, hover fills              |
-| surface       | #FBF5F7                | alternating section backgrounds        |
-| muted         | #6A5662                | secondary text (6.7:1 on white)        |
-| line          | #8C7883                | control borders (non-text, 4.1:1)      |
-| divider       | #EADDE2                | hairlines                              |
-| success       | #1F6B4A                | confirmations                          |
-| danger        | #B3261E, hover #8F1D17 | errors, destructive actions            |
+| Token         | Hex                    | Role                                 |
+| ------------- | ---------------------- | ------------------------------------ |
+| primary       | #A8262F                | links, accents, homepage strip       |
+| primary-hover | #861C24                | hover and pressed primary            |
+| ink           | #1C1A19                | headings, body text, primary buttons |
+| accent        | #F2B441                | badges (always with ink text)        |
+| petal         | #F6E9E5                | hover fills, image placeholders      |
+| surface       | #FAF7F2                | hero and alternating sections        |
+| muted         | #5F5955                | secondary text                       |
+| line          | #857D78                | control borders (non-text)           |
+| divider       | #E8E3DC                | hairlines                            |
+| success       | #1F6B4A                | confirmations                        |
+| danger        | #B3261E, hover #8F1D17 | errors, destructive actions          |
 
-Every text pairing is at least 4.5:1 (WCAG AA). Body text on white is 17.7:1.
+Every text pairing is at least 4.5:1 (WCAG AA).
 
 ## Type
 
-- Display and headings: **Young Serif** (self-hosted, `@fontsource`).
+- Display and headings: **Fraunces** 500 and 600, with 600 italic for the hero accent (self-hosted, `@fontsource`).
 - Body and UI: **Hanken Grotesk** (400, 500, 600, 700).
 - Fluid scale (desktop to mobile): display 56 to 36px, H1 40 to 30px, H2 32 to 24px, H3 24 to 20px, body 16px, line-height 1.6.
 - Prices use tabular figures when they're added.
 
 ## Space, shape, elevation
 
-- 4px base scale. Section padding 64px on mobile, 96px on desktop. Container max 1280px.
-- Radius: 10px controls, 16px cards, full circles for step numbers.
-- Shadows: `sm` for cards at rest, `md` on hover. Plum-tinted, low opacity.
+- 4px base scale. Section padding 64px on mobile, 96px on desktop. Container max 1280px; 1760px for the header, footer and homepage.
+- Radius: 2px controls and cards, full circles for step numbers.
+- Shadows: `sm` for cards at rest, `md` on hover. Ink-tinted, low opacity.
 
 ## Components (M1)
 
@@ -48,7 +48,7 @@ Limited to transitions in M1 (colour, shadow, 200ms). GSAP sequences (hero entra
 
 ## Accessibility
 
-- Visible focus ring (2px plum) on every interactive element.
+- Visible focus ring (2px crimson) on every interactive element.
 - Skip link is the first focusable item.
 - Icon-only controls have `aria-label`.
 - Mobile dialog traps no focus yet (single-page dialog with Escape); to be hardened in M8.

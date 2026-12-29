@@ -21,6 +21,7 @@ export function blankProduct(): ProductFormValues {
     routineStep: null,
     ingredients: [],
     benefits: [],
+    recommendedFor: [],
     usage: "",
     variants: [],
     stock: 0,

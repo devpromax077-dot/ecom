@@ -33,7 +33,7 @@ export function CartLink({ variant = "header" }: { variant?: "header" | "tab" })
     <Link
       href="/cart"
       aria-label={shown ? `Cart, ${count} items` : "Cart"}
-      className="text-ink hover:bg-petal inline-flex size-11 items-center justify-center rounded-full transition-colors"
+      className="bg-ink hover:bg-primary rounded-control inline-flex h-11 min-w-11 items-center justify-center gap-2.5 px-3 text-white transition-colors sm:ml-1 xl:px-4"
     >
       <span className="relative inline-flex">
         <BagIcon />

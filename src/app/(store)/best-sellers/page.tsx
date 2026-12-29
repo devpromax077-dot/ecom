@@ -19,8 +19,12 @@ export default function BestSellersPage({
 }) {
   return (
     <>
-      <PageIntro title="Best sellers" text="Our most recommended products, chosen by the team." />
-      <Container className="pt-10 pb-24">
+      <PageIntro
+        wide
+        title="Best sellers"
+        text="Our most recommended products, chosen by the team."
+      />
+      <Container className="max-w-[1760px] pt-10 pb-24">
         <Suspense fallback={<ListingSkeleton />}>
           <ListingView
             basePath="/best-sellers"

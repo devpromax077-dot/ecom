@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clampQuantity, lineKey, mergeLines, MAX_LINES, MAX_QUANTITY } from "@/lib/cart-rules";
-import { CITY_OPTIONS, OTHER_CITY } from "@/lib/cities";
+import { CITY_SUGGESTIONS } from "@/lib/cities";
 import { canViewOrder, signOrderAccess, verifyOrderAccess } from "@/lib/order-access";
 import { DEFAULT_SHIPPING, computeShipping, resolveShippingRule } from "@/lib/pricing";
 import { safeNextPath } from "@/lib/safe-next";
@@ -197,9 +197,8 @@ describe("order tracking validation", () => {
 });
 
 describe("delivery cities", () => {
-  it("lists each city once and ends with the free-text option", () => {
-    expect(new Set(CITY_OPTIONS).size).toBe(CITY_OPTIONS.length);
-    expect(CITY_OPTIONS[CITY_OPTIONS.length - 1]).toBe(OTHER_CITY);
+  it("suggests each city once", () => {
+    expect(new Set(CITY_SUGGESTIONS).size).toBe(CITY_SUGGESTIONS.length);
   });
 });
 

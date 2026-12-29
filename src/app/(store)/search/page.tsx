@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 export default function SearchPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   return (
     <>
-      <PageIntro title="Search" text="Find products by name, keyword or SKU." />
-      <Container className="pt-10 pb-24">
+      <PageIntro wide title="Search" text="Find products by name, keyword or SKU." />
+      <Container className="max-w-[1760px] pt-10 pb-24">
         <Suspense fallback={<ListingSkeleton />}>
           <SearchResults searchParams={searchParams} />
         </Suspense>

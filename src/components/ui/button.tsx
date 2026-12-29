@@ -9,8 +9,8 @@ const base =
   "disabled:cursor-not-allowed disabled:opacity-50 select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover rounded-control",
-  secondary: "border border-primary bg-white text-primary hover:bg-petal rounded-control",
+  primary: "bg-ink text-white hover:bg-primary rounded-control",
+  secondary: "border border-ink bg-white text-ink hover:bg-petal rounded-control",
   tertiary: "text-primary underline underline-offset-4 hover:text-primary-hover",
   destructive: "bg-danger text-white hover:bg-danger-hover rounded-control",
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import { Price } from "@/components/store/price";
@@ -26,6 +27,7 @@ export function PurchasePanel({
   stock: StockStatus;
 }) {
   const { add } = useCart();
+  const router = useRouter();
   const firstInStock = variants.findIndex((variant) => variant.available > 0);
   const [selected, setSelected] = useState(firstInStock >= 0 ? firstInStock : 0);
   const [quantity, setQuantity] = useState(1);
@@ -49,6 +51,11 @@ export function PurchasePanel({
   function onAdd() {
     add({ productId, variantSku: chosen ? chosen.sku : null, quantity: shownQuantity });
     setAdded(true);
+  }
+
+  function onBuy() {
+    add({ productId, variantSku: chosen ? chosen.sku : null, quantity: shownQuantity });
+    router.push("/checkout");
   }
 
   return (
@@ -121,12 +128,21 @@ export function PurchasePanel({
       <div className="space-y-3">
         <button
           type="button"
-          onClick={onAdd}
+          onClick={onBuy}
           disabled={!canBuy}
-          className="bg-primary hover:bg-primary-hover rounded-control h-14 w-full font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-ink hover:bg-primary rounded-control h-14 w-full font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {canBuy ? "Add to cart" : "Out of stock"}
+          {canBuy ? "Buy now" : "Out of stock"}
         </button>
+        {canBuy ? (
+          <button
+            type="button"
+            onClick={onAdd}
+            className="border-ink text-ink hover:bg-petal rounded-control h-14 w-full border bg-white font-semibold transition-colors"
+          >
+            Add to cart
+          </button>
+        ) : null}
         <p role="status" className="text-muted text-sm">
           {added ? (
             <>

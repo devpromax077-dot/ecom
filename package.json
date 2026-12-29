@@ -18,8 +18,8 @@
     "images:samples": "tsx scripts/generate-sample-images.ts"
   },
   "dependencies": {
+    "@fontsource/fraunces": "^6.0.2",
     "@fontsource/hanken-grotesk": "^6.0.0",
-    "@fontsource/young-serif": "^6.0.0",
     "@gsap/react": "^2.1.2",
     "better-auth": "^1.7.32",
     "gsap": "^3.15.1",

@@ -24,6 +24,7 @@ function baseProduct(overrides: Record<string, unknown> = {}) {
     routineStep: "cleanse",
     ingredients: [],
     benefits: [],
+    recommendedFor: [],
     usage: "",
     variants: [],
     stock: 5,

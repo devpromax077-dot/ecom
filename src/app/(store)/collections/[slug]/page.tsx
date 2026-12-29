@@ -57,11 +57,12 @@ export default async function CollectionPage({ params, searchParams }: Props) {
         ])}
       />
       <PageIntro
+        wide
         title={collection.name}
         text={collection.description || undefined}
         crumbs={crumbs}
       />
-      <Container className="pt-10 pb-24">
+      <Container className="max-w-[1760px] pt-10 pb-24">
         <Suspense fallback={<ListingSkeleton />}>
           <ListingView
             basePath={`/collections/${collection.slug}`}

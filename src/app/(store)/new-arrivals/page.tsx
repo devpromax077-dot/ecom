@@ -19,8 +19,8 @@ export default function NewArrivalsPage({
 }) {
   return (
     <>
-      <PageIntro title="New arrivals" text="The newest products, most recent first." />
-      <Container className="pt-10 pb-24">
+      <PageIntro wide title="New arrivals" text="The newest products, most recent first." />
+      <Container className="max-w-[1760px] pt-10 pb-24">
         <Suspense fallback={<ListingSkeleton />}>
           <ListingView
             basePath="/new-arrivals"

@@ -34,6 +34,7 @@ export type ProductFormValues = {
   routineStep: string | null;
   ingredients: string[];
   benefits: string[];
+  recommendedFor: string[];
   usage: string;
   variants: {
     sku: string;
@@ -150,6 +151,8 @@ export async function getProductForm(id: string): Promise<ProductFormValues | nu
     routineStep: product.routineStep ?? null,
     ingredients: product.ingredients,
     benefits: product.benefits,
+    // Products saved before this field existed do not have it.
+    recommendedFor: product.recommendedFor ?? [],
     usage: product.usage,
     variants: product.variants.map((variant: VariantDoc) => ({
       sku: variant.sku,

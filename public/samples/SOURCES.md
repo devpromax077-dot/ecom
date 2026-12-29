@@ -22,4 +22,4 @@ Served at `/samples/<file>`, referenced by `sampleImagePath()` in `src/server/se
 - `daily-protect-lotion.webp`: Daily Protect Lotion. Generated placeholder (tube packaging, shapes only).
 - `scalp-balance-shampoo.webp`: Scalp Balance Shampoo. Generated placeholder (tall packaging, shapes only).
 - `repair-hair-mask.webp`: Repair Hair Mask. Generated placeholder (tall packaging, shapes only).
-- `starter-trio.webp`: Starter Trio. Generated placeholder (three containers, shapes only).
+- `starter-trio.webp`: Starter Trio. Generated placeholder (its component products, shapes only).

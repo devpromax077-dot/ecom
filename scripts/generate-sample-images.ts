@@ -11,19 +11,18 @@ import path from "node:path";
 import sharp from "sharp";
 import { SAMPLE_BUNDLES, SAMPLE_PRODUCTS, sampleImagePath } from "../src/server/seed/data";
 
-const WIDTH = 800;
-const HEIGHT = 1000;
+const SIZE = 1000;
 const OUT_DIR = path.join(process.cwd(), "public", "samples");
+const BRAND = "LUMERA";
 
-const BACKGROUNDS = ["#F7E1E8", "#FBEFF3", "#F3DCE5", "#F9EDF1"];
-const BODIES = ["#7A1E48", "#A33C6A", "#5B1737", "#C2578A", "#24131D", "#8E2F57"];
-const CAPS = ["#F2B441", "#24131D", "#C2578A", "#5B1737"];
-const INK = "#24131D";
-const MUTED = "#6A5662";
+const INK = "#1C1A19";
+const SERIF = "Georgia, 'Times New Roman', serif";
+const SANS = "Arial, Helvetica, sans-serif";
+
+/** Tint of the liquid or label band. One per product, repeating. */
+const TINTS = ["#E9A9B4", "#E7B98A", "#B9CFB4", "#E3A0A0", "#C9B5DA", "#EBCB86"];
 
 type Kind = "pump" | "bottle" | "dropper" | "jar" | "tube" | "tall";
-
-type Style = { body: string; cap: string };
 
 /** Shape kind follows the sample product's first collection, so the packaging matches the range. */
 const KIND_BY_COLLECTION: Record<string, Kind> = {
@@ -35,120 +34,179 @@ const KIND_BY_COLLECTION: Record<string, Kind> = {
   "hair-care": "tall",
 };
 
+/** Half-width of each container in local units, for its floor shadow. */
+const HALF_WIDTH: Record<Kind, number> = {
+  pump: 100,
+  bottle: 92,
+  dropper: 92,
+  jar: 170,
+  tube: 112,
+  tall: 112,
+};
+
+/** Shared gradients: metal, soft plastic, and the light that rounds a flat shape into a cylinder. */
+const DEFS = `<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F5F5F5"/><stop offset="0.72" stop-color="#F1F1F1"/>
+    <stop offset="0.8" stop-color="#E4E4E4"/><stop offset="1" stop-color="#F4F4F4"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8A5A1C"/><stop offset="0.2" stop-color="#F3D38B"/>
+    <stop offset="0.38" stop-color="#C98F35"/><stop offset="0.62" stop-color="#A86E20"/>
+    <stop offset="0.82" stop-color="#F0C878"/><stop offset="1" stop-color="#7C4F17"/>
+  </linearGradient>
+  <linearGradient id="white" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#D3D3D3"/><stop offset="0.22" stop-color="#FFFFFF"/>
+    <stop offset="0.7" stop-color="#F8F8F8"/><stop offset="1" stop-color="#C9C9C9"/>
+  </linearGradient>
+  <linearGradient id="round" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity="0.26"/><stop offset="0.1" stop-color="#000" stop-opacity="0.04"/>
+    <stop offset="0.17" stop-color="#FFF" stop-opacity="0.65"/><stop offset="0.27" stop-color="#FFF" stop-opacity="0.08"/>
+    <stop offset="0.72" stop-color="#FFF" stop-opacity="0"/><stop offset="0.88" stop-color="#000" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+  </linearGradient>
+  <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+  <filter id="contact" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>`;
+
+/** Splits a product name into at most three short label lines. */
+function labelLines(name: string): string[] {
+  const words = name.toUpperCase().split(" ");
+  return words.length <= 3 ? words : [words.slice(0, -2).join(" "), ...words.slice(-2)];
+}
+
+/** Brand, rule and product name, centred on x = 0 with the brand's baseline at y. */
+function label(name: string, y: number, width: number): string {
+  const lines = labelLines(name);
+  const longest = Math.max(...lines.map((line) => line.length));
+  const size = Math.min(19, (width / longest) * 1.25);
+  const text = lines
+    .map(
+      (line, i) =>
+        `<text x="0" y="${y + 58 + i * 25}" text-anchor="middle" font-family="${SANS}" font-size="${size}" letter-spacing="1" fill="${INK}">${line}</text>`,
+    )
+    .join("");
+  return (
+    `<text x="0" y="${y}" text-anchor="middle" font-family="${SERIF}" font-size="${width / 5}" letter-spacing="3" fill="${INK}">${BRAND}</text>` +
+    `<rect x="-22" y="${y + 18}" width="44" height="2" fill="${INK}" fill-opacity="0.6"/>` +
+    text
+  );
+}
+
+/** A filled shape with the cylinder light laid over it. */
+function solid(d: string, fill: string, opacity = 1): string {
+  return `<path d="${d}" fill="${fill}" fill-opacity="${opacity}"/><path d="${d}" fill="url(#round)"/>`;
+}
+
+function box(x: number, y: number, w: number, h: number, r: number): string {
+  return `M${x + r},${y} h${w - 2 * r} q${r},0 ${r},${r} v${h - 2 * r} q0,${r} -${r},${r} h-${w - 2 * r} q-${r},0 -${r},-${r} v-${h - 2 * r} q0,-${r} ${r},-${r} Z`;
+}
+
+function rect(x: number, y: number, w: number, h: number, r: number, fill: string): string {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+}
+
+/** The pump head and gold collar, sitting on a bottle whose shoulder is at y. */
+function pumpTop(y: number): string {
+  return (
+    rect(-13, y - 150, 26, 80, 4, "url(#white)") +
+    `<path d="M-40,${y - 172} q0,-14 14,-14 h52 q14,0 14,14 v26 h-80 Z" fill="url(#white)"/>` +
+    `<path d="M-34,${y - 184} h-66 q-26,2 -34,20 l12,4 q8,-8 24,-8 h64 Z" fill="#ECECEC"/>` +
+    rect(-46, y - 84, 92, 82, 6, "url(#gold)")
+  );
+}
+
 /**
  * Draws one container with its base at (0, 0) in local coordinates, centred on x = 0.
- * Heights run upwards (negative y). `scale` is applied by the caller.
+ * Heights run upwards (negative y).
  */
-function container(kind: Kind, style: Style): string {
-  const label = (x: number, y: number, w: number, h: number) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>` +
-    `<rect x="${x + w * 0.18}" y="${y + h * 0.3}" width="${w * 0.64}" height="10" rx="5" fill="${INK}" fill-opacity="0.45"/>` +
-    `<rect x="${x + w * 0.28}" y="${y + h * 0.5}" width="${w * 0.44}" height="8" rx="4" fill="${INK}" fill-opacity="0.25"/>`;
-  const body = (x: number, y: number, w: number, h: number, r: number) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${style.body}"/>`;
-  const cap = (x: number, y: number, w: number, h: number, r: number) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${style.cap}"/>`;
-
+function container(kind: Kind, tint: string, name: string): string {
   switch (kind) {
+    case "pump":
+      return pumpTop(-420) + solid(box(-100, -420, 200, 420, 26), tint) + label(name, -270, 170);
+    case "tall":
+      return (
+        pumpTop(-480) +
+        solid(box(-112, -480, 224, 480, 30), "#FAFAFA") +
+        rect(-112, -86, 224, 16, 0, tint) +
+        label(name, -310, 190)
+      );
     case "bottle":
       return (
-        body(-100, -560, 200, 560, 40) +
-        body(-40, -640, 80, 84, 10) +
-        cap(-52, -700, 104, 62, 12) +
-        label(-74, -400, 148, 190)
-      );
-    case "pump":
-      return (
-        body(-110, -420, 220, 420, 52) +
-        body(-22, -500, 44, 84, 6) +
-        cap(-48, -520, 96, 22, 6) +
-        cap(-70, -566, 120, 46, 14) +
-        cap(40, -556, 70, 18, 6) +
-        label(-84, -300, 168, 200)
+        rect(-42, -590, 84, 104, 8, "url(#gold)") +
+        solid(
+          "M-32,-490 h64 v20 q60,10 60,70 v374 q0,26 -26,26 h-132 q-26,0 -26,-26 v-374 q0,-60 60,-70 Z",
+          tint,
+        ) +
+        label(name, -270, 158)
       );
     case "dropper":
       return (
-        body(-100, -500, 200, 500, 60) +
-        cap(-50, -560, 100, 66, 14) +
-        body(-22, -660, 44, 104, 8) +
-        cap(-34, -760, 68, 104, 34) +
-        label(-76, -360, 152, 180)
+        rect(-24, -590, 48, 118, 22, "url(#white)") +
+        rect(-42, -486, 84, 80, 6, "url(#gold)") +
+        solid(
+          "M-32,-408 h64 v14 q60,8 60,58 v310 q0,26 -26,26 h-132 q-26,0 -26,-26 v-310 q0,-50 60,-58 Z",
+          tint,
+        ) +
+        rect(-78, -300, 156, 210, 4, "#FFFFFF") +
+        label(name, -240, 142)
       );
     case "jar":
       return (
-        cap(-190, -250, 380, 90, 24) + body(-180, -160, 360, 160, 56) + label(-130, -110, 260, 110)
+        rect(-172, -270, 344, 92, 12, "url(#gold)") +
+        solid(box(-166, -180, 332, 180, 36), "#FBFBFB") +
+        `<g transform="translate(0 -22) scale(0.95)">${label(name, -110, 180)}</g>`
       );
     case "tube":
       return (
-        `<path d="M-100,-600 L100,-600 L100,-44 Q100,0 56,0 L-56,0 Q-100,0 -100,-44 Z" fill="${style.body}"/>` +
-        cap(-100, -640, 200, 46, 10) +
-        label(-70, -420, 140, 200)
-      );
-    case "tall":
-      return (
-        body(-90, -640, 180, 640, 40) + cap(-48, -700, 96, 64, 14) + label(-70, -420, 140, 200)
+        solid("M-122,-560 h244 l-22,470 h-200 Z", "#FCFCFC") +
+        rect(-124, -584, 248, 28, 3, "#E6E6E6") +
+        `<path d="M-115,-410 h230 l-3,64 h-224 Z" fill="${tint}"/>` +
+        rect(-84, -92, 168, 92, 12, "url(#white)") +
+        label(name, -280, 160)
       );
   }
 }
 
-/** A single container centred on the canvas, with a soft floor shadow. */
-function single(kind: Kind, style: Style): string {
-  const scale = 0.9;
-  const baseY = 880;
-  return (
-    `<ellipse cx="400" cy="${baseY + 14}" rx="${170 * scale}" ry="22" fill="${INK}" fill-opacity="0.14"/>` +
-    `<g transform="translate(400 ${baseY}) scale(${scale})">${container(kind, style)}</g>`
-  );
-}
-
-/** The bundle: three different containers from the starter range, side by side. */
-function trio(styles: Style[]): string {
-  const kinds: Kind[] = ["bottle", "jar", "pump"];
-  const placements = [
-    { x: 205, y: 760, s: 0.62 },
-    { x: 400, y: 800, s: 0.5 },
-    { x: 595, y: 760, s: 0.62 },
-  ];
-  const floor = placements
-    .map(
-      (p) =>
-        `<ellipse cx="${p.x}" cy="${p.y + 12}" rx="${150 * p.s}" ry="18" fill="${INK}" fill-opacity="0.14"/>`,
-    )
-    .join("");
-  const items = placements
-    .map(
-      (p, i) =>
-        `<g transform="translate(${p.x} ${p.y}) scale(${p.s})">${container(kinds[i]!, styles[i]!)}</g>`,
-    )
-    .join("");
-  return floor + items;
-}
-
-function frame(index: number, content: string, caption: string): string {
-  const background = BACKGROUNDS[index % BACKGROUNDS.length];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${background}"/>
-  <circle cx="650" cy="180" r="170" fill="#FFFFFF" fill-opacity="0.35"/>
-  ${content}
-  <rect x="40" y="40" width="${caption.length * 17 + 36}" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.85"/>
-  <text x="58" y="70" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="${MUTED}">${caption}</text>
-</svg>`;
-}
-
-function styleFor(index: number): Style {
+/** One container standing at (x, y), with a contact shadow and a longer one falling to the right. */
+function placed(kind: Kind, tint: string, name: string, x: number, y: number, scale: number) {
+  const half = HALF_WIDTH[kind] * scale;
   return {
-    body: BODIES[index % BODIES.length]!,
-    cap: CAPS[index % CAPS.length]!,
+    shadow:
+      `<ellipse cx="${x + half * 0.9}" cy="${y - 2}" rx="${half * 1.7}" ry="13" fill="#000" fill-opacity="0.17" filter="url(#blur)"/>` +
+      `<ellipse cx="${x}" cy="${y}" rx="${half * 0.98}" ry="7" fill="#000" fill-opacity="0.4" filter="url(#contact)"/>`,
+    body: `<g transform="translate(${x} ${y}) scale(${scale})">${container(kind, tint, name)}</g>`,
   };
 }
 
-function productSvg(index: number, kind: Kind): string {
-  return frame(index, single(kind, styleFor(index)), "SAMPLE IMAGE");
+function frame(items: ReturnType<typeof placed>[]): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
+  ${DEFS}
+  <rect width="${SIZE}" height="${SIZE}" fill="url(#wall)"/>
+  ${items.map((item) => item.shadow).join("")}
+  ${items.map((item) => item.body).join("")}
+</svg>`;
 }
 
-function bundleSvg(index: number): string {
-  const styles = [0, 1, 2].map((offset) => styleFor(index + offset));
-  return frame(index, trio(styles), "SAMPLE BUNDLE");
+function tintFor(index: number): string {
+  return TINTS[index % TINTS.length]!;
+}
+
+function productSvg(index: number, kind: Kind, name: string): string {
+  return frame([placed(kind, tintFor(index), name, 500, 820, kind === "jar" ? 1.2 : 1.05)]);
+}
+
+/** A bundle shows its real component products side by side. */
+function bundleSvg(components: ReadonlyArray<{ slug: string }>): string {
+  const step = 700 / components.length;
+  const items = components.map((component, i) => {
+    const index = SAMPLE_PRODUCTS.findIndex((product) => product.slug === component.slug);
+    const product = SAMPLE_PRODUCTS[index]!;
+    const kind = kindFor(product.collections);
+    const x = 500 + (i - (components.length - 1) / 2) * step * 1.08;
+    return placed(kind, tintFor(index), product.name, x, 800, kind === "jar" ? 0.72 : 0.95);
+  });
+  return frame(items);
 }
 
 function kindFor(collections: ReadonlyArray<string>): Kind {
@@ -161,7 +219,7 @@ function kindFor(collections: ReadonlyArray<string>): Kind {
 
 async function writeImage(slug: string, svg: string): Promise<string> {
   const file = `${slug}.webp`;
-  const bytes = await sharp(Buffer.from(svg)).webp({ quality: 84, effort: 5 }).toBuffer();
+  const bytes = await sharp(Buffer.from(svg)).webp({ quality: 88, effort: 5 }).toBuffer();
   await writeFile(path.join(OUT_DIR, file), bytes);
   return file;
 }
@@ -174,17 +232,17 @@ async function main() {
 
   for (const [index, product] of SAMPLE_PRODUCTS.entries()) {
     const kind = kindFor(product.collections);
-    const file = await writeImage(product.slug, productSvg(index, kind));
+    const file = await writeImage(product.slug, productSvg(index, kind, product.name));
     lines.push(
       `- \`${file}\`: ${product.name}. Generated placeholder (${kind} packaging, shapes only).`,
     );
     count += 1;
   }
 
-  for (const [index, bundle] of SAMPLE_BUNDLES.entries()) {
-    const file = await writeImage(bundle.slug, bundleSvg(index));
+  for (const bundle of SAMPLE_BUNDLES) {
+    const file = await writeImage(bundle.slug, bundleSvg(bundle.components));
     lines.push(
-      `- \`${file}\`: ${bundle.name}. Generated placeholder (three containers, shapes only).`,
+      `- \`${file}\`: ${bundle.name}. Generated placeholder (its component products, shapes only).`,
     );
     count += 1;
   }

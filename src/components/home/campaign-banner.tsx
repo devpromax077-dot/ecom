@@ -4,7 +4,7 @@ import { StoreImage } from "@/components/store/store-image";
 
 export function CampaignBanner({ campaign }: { campaign: Campaign }) {
   return (
-    <section className="mx-auto max-w-(--container-page) px-4 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-[1760px] px-4 sm:px-6 lg:px-8">
       <div className="rounded-card bg-petal relative isolate overflow-hidden px-6 py-12 sm:px-12">
         {campaign.image ? (
           <div className="absolute inset-0 -z-10 opacity-30">
@@ -21,7 +21,7 @@ export function CampaignBanner({ campaign }: { campaign: Campaign }) {
         {campaign.linkHref && campaign.linkLabel ? (
           <Link
             href={campaign.linkHref}
-            className="bg-primary hover:bg-primary-hover rounded-control mt-8 inline-flex h-12 items-center px-6 font-semibold text-white"
+            className="bg-ink hover:bg-primary rounded-control mt-8 inline-flex h-12 items-center px-6 font-semibold text-white"
           >
             {campaign.linkLabel}
           </Link>

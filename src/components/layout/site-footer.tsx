@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 export function SiteFooter() {
   return (
     <footer className="border-divider bg-surface mt-24 border-t pb-24 lg:pb-0">
-      <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <Container className="grid max-w-[1760px] gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <p className="font-display text-primary text-2xl">{site.name}</p>
           <p className="text-muted mt-3 max-w-xs text-sm">{site.tagline}</p>
@@ -32,7 +32,7 @@ export function SiteFooter() {
         ))}
       </Container>
 
-      <Container className="border-divider text-muted border-t py-6 text-xs">
+      <Container className="border-divider text-muted max-w-[1760px] border-t py-6 text-xs">
         © {site.name}. All rights reserved.
       </Container>
     </footer>

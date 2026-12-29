@@ -8,6 +8,8 @@ export type PricingState = {
   status: "loading" | "ready" | "error";
   /** The last good price. It stays on screen while a newer one is loading. */
   pricing: CartPricing | null;
+  /** True while `pricing` is for an older cart, city or code than the current one. */
+  updating: boolean;
   refresh: () => void;
 };
 
@@ -15,10 +17,11 @@ export type PricingState = {
 export function useCartPricing(city?: string | null): PricingState {
   const { ready, lines, couponCode } = useCart();
   const [revision, setRevision] = useState(0);
-  const [state, setState] = useState<Omit<PricingState, "refresh">>({
-    status: "loading",
-    pricing: null,
-  });
+  const [state, setState] = useState<{
+    status: PricingState["status"];
+    pricing: CartPricing | null;
+    pricedKey: string | null;
+  }>({ status: "loading", pricing: null, pricedKey: null });
   const key = JSON.stringify({ lines, couponCode, city: city ?? null, revision });
 
   useEffect(() => {
@@ -44,11 +47,11 @@ export function useCartPricing(city?: string | null): PricingState {
         if (!response.ok) throw new Error("pricing failed");
         return (await response.json()) as CartPricing;
       })
-      .then((pricing) => setState({ status: "ready", pricing }))
+      .then((pricing) => setState({ status: "ready", pricing, pricedKey: key }))
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         if (error instanceof Error && error.name === "AbortError") return;
-        setState((prev) => ({ status: "error", pricing: prev.pricing }));
+        setState((prev) => ({ status: "error", pricing: prev.pricing, pricedKey: key }));
       });
 
     return () => controller.abort();
@@ -56,5 +59,10 @@ export function useCartPricing(city?: string | null): PricingState {
 
   const refresh = useCallback(() => setRevision((value) => value + 1), []);
 
-  return { ...state, refresh };
+  return {
+    status: state.status,
+    pricing: state.pricing,
+    updating: state.pricedKey !== key,
+    refresh,
+  };
 }

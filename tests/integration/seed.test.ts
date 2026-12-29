@@ -118,6 +118,26 @@ describe("sample seed", () => {
     expect(bundle?.stock).toBe(0);
   });
 
+  it("fills empty product sections on older sample products, keeping admin edits", async () => {
+    await seedSampleData();
+    const slug = SAMPLE_PRODUCTS[0]!.slug;
+    await Product.collection.updateOne(
+      { slug },
+      {
+        $set: { description: "My own words.", benefits: ["Mine"], usage: "" },
+        $unset: { recommendedFor: "" },
+      },
+    );
+
+    await seedSampleData();
+
+    const product = await Product.findOne({ slug }).lean();
+    expect(product?.description).toBe("My own words.");
+    expect(product?.benefits).toEqual(["Mine"]);
+    expect(product?.recommendedFor.length).toBeGreaterThan(0);
+    expect(product?.usage).not.toBe("");
+  });
+
   it("supports checkout for seeded products, variants and bundles", async () => {
     await seedSampleData();
     const serum = await Product.findOne({ slug: "lightweight-vitamin-serum" }).lean();

@@ -11,12 +11,46 @@ export const site = {
 } as const;
 
 export type NavLink = { label: string; href: string };
+export type NavItem = NavLink & { children?: NavLink[] };
 
-export const primaryNav: NavLink[] = [
-  { label: "Shop all", href: "/shop" },
+export const primaryNav: NavItem[] = [
+  {
+    label: "Shop",
+    href: "/shop",
+    children: [
+      { label: "All products", href: "/shop" },
+      { label: "Face wash", href: "/collections/face-wash" },
+      { label: "Toners", href: "/collections/toner" },
+      { label: "Serums", href: "/collections/serums" },
+      { label: "Creams", href: "/collections/creams" },
+      { label: "Sun care", href: "/collections/sun-care" },
+    ],
+  },
   { label: "Best sellers", href: "/best-sellers" },
   { label: "New arrivals", href: "/new-arrivals" },
+  {
+    label: "Shop by concern",
+    href: "/collections",
+    children: [
+      { label: "Acne care", href: "/collections/acne-care" },
+      { label: "Dark spots", href: "/collections/dark-spots" },
+      { label: "Uneven tone", href: "/collections/uneven-tone" },
+      { label: "Hair fall and dry scalp", href: "/collections/hair-fall-dry-scalp" },
+      { label: "All collections", href: "/collections" },
+    ],
+  },
+  { label: "Hair care", href: "/collections/hair-care" },
+  { label: "Bundles", href: "/collections/bundles" },
   { label: "Blog", href: "/blog" },
+];
+
+/** Facts about how the shop works. Add only what is true today: no results or customer numbers. */
+export const tickerItems = [
+  "Cash on delivery",
+  "Delivery across Pakistan",
+  "A clear five-step routine",
+  "Order without an account",
+  "Track your order online",
 ];
 
 export type RoutineStep = {

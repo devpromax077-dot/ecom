@@ -30,6 +30,7 @@ function input(overrides: Record<string, unknown> = {}): ProductInput {
     routineStep: "cleanse",
     ingredients: [],
     benefits: [],
+    recommendedFor: [],
     usage: "",
     variants: [],
     stock: 10,

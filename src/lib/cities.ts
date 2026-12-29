@@ -1,5 +1,5 @@
-/** Delivery cities offered at checkout. "Other" lets the buyer type a city not on the list. */
-export const CITY_OPTIONS = [
+/** Suggested at checkout while the buyer types. Any other city can be typed too. */
+export const CITY_SUGGESTIONS = [
   "Karachi",
   "Lahore",
   "Islamabad",
@@ -15,7 +15,4 @@ export const CITY_OPTIONS = [
   "Bahawalpur",
   "Sargodha",
   "Abbottabad",
-  "Other",
 ] as const;
-
-export const OTHER_CITY = "Other";

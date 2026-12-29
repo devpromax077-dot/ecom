@@ -5,6 +5,7 @@ import { routineSteps } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs, type Crumb } from "@/components/store/breadcrumbs";
 import { JsonLd } from "@/components/store/json-ld";
+import { ProductDetails } from "@/components/product/product-details";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { getProduct } from "@/server/queries/storefront";
@@ -108,72 +109,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {product.description ? (
-            <section aria-labelledby="about-heading">
-              <h2 id="about-heading" className="text-h3">
-                About this product
-              </h2>
-              <p className="text-ink mt-4 leading-relaxed whitespace-pre-line">
-                {product.description}
-              </p>
-            </section>
-          ) : null}
-
-          {product.components.length > 0 ? (
-            <section aria-labelledby="included-heading">
-              <h2 id="included-heading" className="text-h3">
-                What is in the set
-              </h2>
-              <ul className="mt-4 space-y-3">
-                {product.components.map((component) => (
-                  <li key={component.slug}>
-                    <Link
-                      href={`/products/${component.slug}`}
-                      className="text-ink hover:text-primary font-semibold underline-offset-4 hover:underline"
-                    >
-                      {component.name}
-                    </Link>
-                    {component.quantity > 1 ? (
-                      <span className="text-muted"> × {component.quantity}</span>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {product.benefits.length > 0 ? (
-            <section aria-labelledby="benefits-heading">
-              <h2 id="benefits-heading" className="text-h3">
-                Benefits
-              </h2>
-              <ul className="text-ink mt-4 list-disc space-y-2 pl-5">
-                {product.benefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {product.ingredients.length > 0 ? (
-            <section aria-labelledby="ingredients-heading">
-              <h2 id="ingredients-heading" className="text-h3">
-                Ingredients
-              </h2>
-              <p className="text-ink mt-4 leading-relaxed">{product.ingredients.join(", ")}</p>
-            </section>
-          ) : null}
-
-          {product.usage ? (
-            <section aria-labelledby="usage-heading">
-              <h2 id="usage-heading" className="text-h3">
-                How to use
-              </h2>
-              <p className="text-ink mt-4 leading-relaxed whitespace-pre-line">{product.usage}</p>
-            </section>
-          ) : null}
-        </div>
+        <ProductDetails product={product} />
       </Container>
     </>
   );

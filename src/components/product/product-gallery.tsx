@@ -9,7 +9,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div className="space-y-4">
-      <div className="rounded-card bg-petal relative aspect-[4/5] overflow-hidden">
+      <div className="rounded-card bg-petal relative aspect-square overflow-hidden">
         {current ? (
           <StoreImage
             src={current}

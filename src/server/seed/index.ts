@@ -17,6 +17,10 @@ import {
   SAMPLE_SETTINGS,
   sampleImagePath,
 } from "./data";
+import { BUNDLE_COPY, sampleCopy, type SampleCopy } from "./product-copy";
+
+const OLD_DESCRIPTION =
+  "Placeholder description for store setup. Replace with approved product copy.";
 
 /**
  * Gives a sample product seeded before images existed its placeholder image. Only sample
@@ -26,6 +30,28 @@ async function backfillSampleImages(slug: string) {
   await Product.updateOne(
     { slug, isSample: true, images: { $size: 0 } },
     { $set: { images: [sampleImagePath(slug)] } },
+  );
+}
+
+/**
+ * Fills the product page sections of sample products seeded before those sections existed.
+ * Each field is filled only while it is empty (or still the old placeholder), so admin edits stay.
+ */
+async function backfillSampleCopy(slug: string, copy: SampleCopy) {
+  const sample = { slug, isSample: true };
+  await Product.updateOne(
+    { ...sample, $or: [{ description: "" }, { description: OLD_DESCRIPTION }] },
+    { $set: { description: copy.description } },
+  );
+  for (const field of ["benefits", "recommendedFor", "ingredients"] as const) {
+    await Product.updateOne(
+      { ...sample, $or: [{ [field]: { $exists: false } }, { [field]: { $size: 0 } }] },
+      { $set: { [field]: copy[field] } },
+    );
+  }
+  await Product.updateOne(
+    { ...sample, $or: [{ usage: { $exists: false } }, { usage: "" }] },
+    { $set: { usage: copy.usage } },
   );
 }
 
@@ -90,6 +116,7 @@ export async function seedSampleData(): Promise<SeedReport> {
     if (existing) {
       productIds.set(product.slug, existing._id);
       await backfillSampleImages(product.slug);
+      await backfillSampleCopy(product.slug, sampleCopy(product));
       continue;
     }
     const created = await Product.create({
@@ -97,7 +124,7 @@ export async function seedSampleData(): Promise<SeedReport> {
       slug: product.slug,
       sku: product.sku,
       shortDescription: "Placeholder copy. Replace before launch.",
-      description: "Placeholder description for store setup. Replace with approved product copy.",
+      ...sampleCopy(product),
       regularPrice: product.regularPrice,
       salePrice: product.salePrice ?? null,
       category: categoryIds.get(product.category),
@@ -120,6 +147,7 @@ export async function seedSampleData(): Promise<SeedReport> {
     const existing = await Product.findOne({ slug: bundle.slug }).lean();
     if (existing) {
       await backfillSampleImages(bundle.slug);
+      await backfillSampleCopy(bundle.slug, BUNDLE_COPY);
       continue;
     }
     const bundleItems = bundle.components.map((component) => {
@@ -133,6 +161,7 @@ export async function seedSampleData(): Promise<SeedReport> {
       slug: bundle.slug,
       sku: bundle.sku,
       shortDescription: "Placeholder bundle. Replace before launch.",
+      ...BUNDLE_COPY,
       regularPrice: bundle.regularPrice,
       salePrice: bundle.salePrice,
       category: categoryIds.get(bundle.category),

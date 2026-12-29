@@ -63,6 +63,7 @@ export const productInputSchema = z
     routineStep: z.enum(ROUTINE_STEPS).nullable(),
     ingredients: z.array(z.string().trim().min(1).max(120)).max(50),
     benefits: z.array(z.string().trim().min(1).max(160)).max(20),
+    recommendedFor: z.array(z.string().trim().min(1).max(160)).max(20),
     usage: optionalText(2000),
     variants: z.array(variantInputSchema).max(20),
     stock: stockCount,

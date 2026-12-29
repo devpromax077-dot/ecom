@@ -83,14 +83,14 @@ export async function ListingView(props: ListingViewProps) {
             {result.total} {result.total === 1 ? "product" : "products"}
           </p>
           <div className="flex items-center gap-2">
-            <label htmlFor="sort" className="text-muted text-sm">
+            <label htmlFor="sort" className="text-muted text-sm whitespace-nowrap">
               Sort by
             </label>
             <select
               id="sort"
               name="sort"
               defaultValue={params.sort}
-              className={`${inputClass} h-11 w-auto`}
+              className={`${inputClass} mt-0! h-11 w-auto min-w-0`}
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -100,7 +100,7 @@ export async function ListingView(props: ListingViewProps) {
             </select>
             <button
               type="submit"
-              className="border-primary text-primary hover:bg-petal rounded-control h-11 border bg-white px-4 text-sm font-semibold"
+              className="border-ink text-ink hover:bg-petal rounded-control h-11 border bg-white px-4 text-sm font-semibold"
             >
               Sort
             </button>
@@ -111,7 +111,7 @@ export async function ListingView(props: ListingViewProps) {
           {result.items.length > 0 ? (
             <>
               <h2 className="sr-only">Products</h2>
-              <ProductGrid products={result.items} />
+              <ProductGrid products={result.items} columns={3} />
             </>
           ) : (
             <EmptyState title={props.emptyTitle}>

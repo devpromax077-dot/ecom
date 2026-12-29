@@ -137,6 +137,7 @@ function productFields(input: ProductInput) {
     routineStep: input.routineStep,
     ingredients: input.ingredients,
     benefits: input.benefits,
+    recommendedFor: input.recommendedFor,
     usage: input.usage,
     variants: input.variants.map((variant) => ({
       sku: variant.sku,

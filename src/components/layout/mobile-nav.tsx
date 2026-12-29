@@ -5,6 +5,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import { footerColumns, primaryNav } from "@/content/site";
 import { CloseIcon, MenuIcon } from "./icons";
 
+/** Submenus from the desktop header are listed as their own groups here. */
+const menuColumns = [
+  ...primaryNav.flatMap((item) =>
+    item.children ? [{ heading: item.label, links: item.children }] : [],
+  ),
+  ...footerColumns.filter((column) => column.heading !== "Shop"),
+];
+
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -32,7 +40,7 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={triggerRef}
         type="button"
@@ -52,7 +60,7 @@ export function MobileNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="drawer-in fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-white px-4 pt-4 pb-24 lg:hidden"
+          className="drawer-in fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-white px-4 pt-4 pb-24 lg:top-20 xl:hidden"
         >
           <nav aria-label="Mobile">
             <ul className="divide-divider flex flex-col divide-y">
@@ -70,7 +78,7 @@ export function MobileNav() {
             </ul>
 
             <div className="mt-8 space-y-8">
-              {footerColumns.map((column) => (
+              {menuColumns.map((column) => (
                 <section key={column.heading}>
                   <h2 className="text-muted text-xs font-semibold tracking-wider uppercase">
                     {column.heading}

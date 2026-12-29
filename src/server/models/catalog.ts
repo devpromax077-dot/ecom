@@ -70,6 +70,7 @@ const productSchema = new Schema(
     },
     ingredients: { type: [String], default: [] },
     benefits: { type: [String], default: [] },
+    recommendedFor: { type: [String], default: [] },
     usage: { type: String, default: "", maxlength: 2000 },
     variants: { type: [variantSchema], default: [] },
     stock: { type: Number, default: 0, min: 0, validate: Number.isInteger },

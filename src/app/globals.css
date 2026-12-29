@@ -4,24 +4,27 @@
  * Design tokens. Values mirror DESIGN.md; change them here, not in components.
  */
 @theme {
-  --color-primary: #7a1e48;
-  --color-primary-hover: #63173b;
-  --color-ink: #24131d;
+  --color-primary: #a8262f;
+  --color-primary-hover: #861c24;
+  --color-ink: #1c1a19;
   --color-accent: #f2b441;
-  --color-petal: #f7e1e8;
-  --color-surface: #fbf5f7;
-  --color-muted: #6a5662;
-  --color-line: #8c7883;
-  --color-divider: #eadde2;
+  --color-petal: #f6e9e5;
+  --color-surface: #faf7f2;
+  --color-background: #ffffff;
+  --color-muted: #5f5955;
+  --color-line: #857d78;
+  --color-divider: #e8e3dc;
   --color-success: #1f6b4a;
   --color-danger: #b3261e;
   --color-danger-hover: #8f1d17;
 
-  --font-display: "Young Serif", Georgia, serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
   --text-display: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
   --text-display--line-height: 1.05;
+  --text-hero: clamp(2.75rem, 1.5rem + 4.2vw, 5.75rem);
+  --text-hero--line-height: 1.05;
   --text-h1: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
   --text-h1--line-height: 1.1;
   --text-h2: clamp(1.5rem, 1.2rem + 1vw, 2rem);
@@ -29,11 +32,11 @@
   --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --text-h3--line-height: 1.25;
 
-  --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-control: 2px;
+  --radius-card: 2px;
 
-  --shadow-sm: 0 1px 2px rgb(36 19 29 / 0.06);
-  --shadow-md: 0 8px 24px rgb(36 19 29 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(28 26 25 / 0.06);
+  --shadow-md: 0 8px 24px rgb(28 26 25 / 0.1);
 
   --container-page: 1280px;
 }
@@ -55,7 +58,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 500;
     color: var(--color-ink);
     text-wrap: balance;
   }
@@ -92,4 +95,25 @@
 
 .drawer-in {
   animation: drawer-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Homepage strip: two identical halves slide by one half, so the loop has no seam. */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  animation: ticker 40s linear infinite;
+}
+
+.ticker[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
 }

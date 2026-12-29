@@ -78,6 +78,7 @@ export type ProductDetail = {
   routineStep: RoutineStep | null;
   ingredients: string[];
   benefits: string[];
+  recommendedFor: string[];
   usage: string;
   price: number;
   compareAt: number | null;
@@ -116,6 +117,9 @@ export type Campaign = {
 };
 
 export type HomeData = {
+  /** Every live product, featured ones first. */
+  products: ProductCard[];
+  productCount: number;
   featured: ProductCard[];
   bestsellers: ProductCard[];
   types: CollectionSummary[];
@@ -273,7 +277,9 @@ function toCard(row: RawCard, bundleAvail: Map<string, number>): ProductCard {
     image: row.images[0] ?? null,
     routineStep: row.routineStep ?? null,
     price: row.displayPrice,
-    compareAt: row.regularPrice > row.displayPrice ? row.regularPrice : null,
+    // With variants, the lowest price and the regular price can belong to different sizes, so
+    // comparing them would show a saving nobody gets. The product page compares per variant.
+    compareAt: !row.hasVariants && row.regularPrice > row.displayPrice ? row.regularPrice : null,
     fromPrice: row.hasVariants,
     available,
     stock: stockStatus(available),
@@ -429,6 +435,8 @@ export async function findProductDetail(slug: string): Promise<ProductDetail | n
     routineStep: product.routineStep ?? null,
     ingredients: product.ingredients,
     benefits: product.benefits,
+    // Products saved before this field existed do not have it.
+    recommendedFor: product.recommendedFor ?? [],
     usage: product.usage,
     price,
     compareAt: !hasVariants && product.regularPrice > price ? product.regularPrice : null,
@@ -544,7 +552,8 @@ export async function findCampaign(now: Date): Promise<Campaign | null> {
 
 /** The time is read here, inside the cached scope, so banner schedules apply within a minute. */
 export async function findHome(): Promise<HomeData> {
-  const [featured, bestsellers, types, concerns, campaign] = await Promise.all([
+  const [all, featured, bestsellers, types, concerns, campaign] = await Promise.all([
+    findListing({ sort: "featured", page: 1, pageSize: 6 }),
     findListing({ sort: "featured", page: 1, pageSize: 4, featured: true }),
     findListing({ sort: "best-selling", page: 1, pageSize: 4, bestsellers: true }),
     listCollections(["type"]),
@@ -552,6 +561,8 @@ export async function findHome(): Promise<HomeData> {
     findCampaign(new Date()),
   ]);
   return {
+    products: all.items,
+    productCount: all.total,
     featured: featured.items,
     bestsellers: bestsellers.items,
     types,

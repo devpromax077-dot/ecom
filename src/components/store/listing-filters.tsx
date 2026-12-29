@@ -106,7 +106,7 @@ export function ListingFilters({
       <div className="flex flex-col gap-3">
         <button
           type="submit"
-          className="bg-primary hover:bg-primary-hover rounded-control h-12 font-semibold text-white transition-colors"
+          className="bg-ink hover:bg-primary rounded-control h-12 font-semibold text-white transition-colors"
         >
           Show results
         </button>

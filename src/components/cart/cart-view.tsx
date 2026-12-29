@@ -57,28 +57,33 @@ export function CartView() {
   }
 
   return (
-    <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-12">
-      <section aria-label="Items in your cart">
+    <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+      <section aria-label="Items in your cart" className="min-w-0">
         <ul className="divide-divider divide-y">
           {pricing.lines.map((line) => {
             const key = lineKey(line);
             const maxQuantity = Math.min(MAX_QUANTITY, Math.max(line.available, 0));
             return (
-              <li key={key} className="flex gap-4 py-6">
+              <li key={key} className="flex gap-3 py-5 sm:gap-4 sm:py-6">
                 <Link
                   href={`/products/${line.slug}`}
                   aria-label={line.name}
-                  className="bg-surface rounded-control relative block size-24 shrink-0 overflow-hidden sm:size-28"
+                  className="bg-surface rounded-control relative block size-20 shrink-0 overflow-hidden sm:size-28"
                 >
                   {line.image ? <StoreImage src={line.image} alt="" sizes="112px" /> : null}
                 </Link>
                 <div className="min-w-0 flex-1">
-                  <Link
-                    href={`/products/${line.slug}`}
-                    className="text-ink font-semibold hover:underline"
-                  >
-                    {line.name}
-                  </Link>
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/products/${line.slug}`}
+                      className="text-ink min-w-0 font-semibold hover:underline"
+                    >
+                      {line.name}
+                    </Link>
+                    <p className="text-ink shrink-0 font-semibold tabular-nums">
+                      {formatPKR(line.lineTotal)}
+                    </p>
+                  </div>
                   {line.variantTitle ? (
                     <p className="text-muted text-sm">{line.variantTitle}</p>
                   ) : null}
@@ -90,7 +95,7 @@ export function CartView() {
                       {line.problemMessage}
                     </p>
                   ) : null}
-                  <div className="mt-3 flex flex-wrap items-center gap-4">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:justify-start">
                     <div className="rounded-control border-line inline-flex items-center border">
                       <button
                         type="button"
@@ -117,15 +122,12 @@ export function CartView() {
                     <button
                       type="button"
                       onClick={() => cart.remove(key)}
-                      className="text-primary text-sm font-semibold underline underline-offset-4"
+                      className="text-primary min-h-10 text-sm font-semibold underline underline-offset-4"
                     >
                       Remove<span className="sr-only"> {line.name}</span>
                     </button>
                   </div>
                 </div>
-                <p className="text-ink shrink-0 font-semibold tabular-nums">
-                  {formatPKR(line.lineTotal)}
-                </p>
               </li>
             );
           })}
@@ -133,7 +135,7 @@ export function CartView() {
       </section>
 
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-label="Order summary">
-        <div className="border-line rounded-card space-y-5 border p-6">
+        <div className="border-line rounded-card space-y-5 border p-4 sm:p-6">
           {freeShipping ? (
             <div>
               <p className="text-ink text-sm font-semibold">
@@ -179,7 +181,7 @@ export function CartView() {
                 onChange={(event) => setCode(event.target.value)}
                 autoComplete="off"
                 maxLength={32}
-                className={`${inputClass} mt-0 uppercase`}
+                className={`${inputClass} mt-0! h-12 min-w-0 uppercase`}
               />
               <Button type="submit" variant="secondary" size="md">
                 Apply

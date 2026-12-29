@@ -35,6 +35,7 @@ type Draft = {
   routineStep: string;
   ingredientsText: string;
   benefitsText: string;
+  recommendedForText: string;
   usage: string;
   variants: DraftVariant[];
   stock: string;
@@ -60,6 +61,7 @@ function toDraft(values: ProductFormValues): Draft {
     routineStep: values.routineStep ?? "",
     ingredientsText: values.ingredients.join("\n"),
     benefitsText: values.benefits.join("\n"),
+    recommendedForText: values.recommendedFor.join("\n"),
     usage: values.usage,
     variants: values.variants.map((variant) => ({
       sku: variant.sku,
@@ -115,6 +117,7 @@ function toPayload(draft: Draft) {
     routineStep: draft.routineStep || null,
     ingredients: lines(draft.ingredientsText),
     benefits: lines(draft.benefitsText),
+    recommendedFor: lines(draft.recommendedForText),
     usage: draft.usage,
     variants: draft.variants.map((variant) => ({
       sku: variant.sku,
@@ -308,6 +311,13 @@ export function ProductForm({
             onChange={(e) => update("shortDescription", e.target.value)}
           />
         </Field>
+      </Section>
+
+      <Section id="details" title="Product page sections">
+        <p className="text-muted text-sm">
+          Each box is a fold-out section on the product page, in this order. Leave one empty to hide
+          it.
+        </p>
         <Field id="description" label="Description" error={fieldError("description")}>
           <textarea
             id="description"
@@ -315,6 +325,54 @@ export function ProductForm({
             maxLength={5000}
             value={draft.description}
             onChange={(e) => update("description", e.target.value)}
+          />
+        </Field>
+        <Field
+          id="benefits"
+          label="Benefits"
+          hint="One per line. Describe only what you can support."
+          error={fieldError("benefits")}
+        >
+          <textarea
+            id="benefits"
+            className={textareaClass}
+            value={draft.benefitsText}
+            onChange={(e) => update("benefitsText", e.target.value)}
+          />
+        </Field>
+        <Field
+          id="recommendedFor"
+          label="Recommended for"
+          hint="One per line. For example: Dry skin."
+          error={fieldError("recommendedFor")}
+        >
+          <textarea
+            id="recommendedFor"
+            className={textareaClass}
+            value={draft.recommendedForText}
+            onChange={(e) => update("recommendedForText", e.target.value)}
+          />
+        </Field>
+        <Field
+          id="ingredients"
+          label="Ingredients"
+          hint="One per line."
+          error={fieldError("ingredients")}
+        >
+          <textarea
+            id="ingredients"
+            className={textareaClass}
+            value={draft.ingredientsText}
+            onChange={(e) => update("ingredientsText", e.target.value)}
+          />
+        </Field>
+        <Field id="usage" label="How to use" error={fieldError("usage")}>
+          <textarea
+            id="usage"
+            className={textareaClass}
+            maxLength={2000}
+            value={draft.usage}
+            onChange={(e) => update("usage", e.target.value)}
           />
         </Field>
       </Section>
@@ -576,44 +634,6 @@ export function ProductForm({
             Best seller
           </label>
         </div>
-      </Section>
-
-      <Section id="details" title="Details">
-        <Field
-          id="ingredients"
-          label="Ingredients"
-          hint="One per line."
-          error={fieldError("ingredients")}
-        >
-          <textarea
-            id="ingredients"
-            className={textareaClass}
-            value={draft.ingredientsText}
-            onChange={(e) => update("ingredientsText", e.target.value)}
-          />
-        </Field>
-        <Field
-          id="benefits"
-          label="Benefits"
-          hint="One per line. Describe only what you can support."
-          error={fieldError("benefits")}
-        >
-          <textarea
-            id="benefits"
-            className={textareaClass}
-            value={draft.benefitsText}
-            onChange={(e) => update("benefitsText", e.target.value)}
-          />
-        </Field>
-        <Field id="usage" label="How to use" error={fieldError("usage")}>
-          <textarea
-            id="usage"
-            className={textareaClass}
-            maxLength={2000}
-            value={draft.usage}
-            onChange={(e) => update("usage", e.target.value)}
-          />
-        </Field>
       </Section>
 
       <Section id="publishing" title="Publishing and search">

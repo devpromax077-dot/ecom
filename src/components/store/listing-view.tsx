@@ -14,6 +14,7 @@ import { ProductGrid } from "./product-grid";
 
 export type ListingScope = {
   collectionSlug?: string | null;
+  categorySlug?: string;
   bestsellers?: boolean;
   topSelling?: boolean;
   featured?: boolean;
@@ -52,7 +53,7 @@ export async function ListingView(props: ListingViewProps) {
     : await getListing({
         ...filters,
         ...props.scope,
-        categorySlug: props.showCategories ? params.category : null,
+        categorySlug: props.showCategories ? params.category : (props.scope.categorySlug ?? null),
       });
 
   const activeCount = [params.step, params.band, params.inStock, params.category].filter(

@@ -148,7 +148,7 @@ function CheckoutForm() {
     <>
       <CheckoutHeader className="lg:hidden" />
       <div className="grid flex-1 content-start lg:grid-cols-[56fr_44fr] lg:content-stretch">
-        <details className="group border-divider border-b bg-[#fafafa] lg:hidden">
+        <details className="group border-divider bg-surface border-b lg:hidden">
           <summary className="text-ink flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-4 sm:px-6 [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-2 font-semibold">
               Order summary
@@ -188,7 +188,7 @@ function CheckoutForm() {
               <h2 id="delivery-heading" className={heading}>
                 Delivery
               </h2>
-              <div className="flex h-15 flex-col justify-center rounded-xl border border-[#d0cbc6] bg-[#fafafa] px-3.5">
+              <div className="bg-surface flex h-15 flex-col justify-center rounded-xl border border-[#d0cbc6] px-3.5">
                 <span className="text-muted text-xs">Country/Region</span>
                 <span className="text-ink leading-snug">Pakistan</span>
               </div>
@@ -365,12 +365,12 @@ function CheckoutForm() {
 
         <aside
           aria-label="Order summary"
-          className="border-divider hidden border-l bg-[#fafafa] px-12 py-12 lg:block"
+          className="border-divider bg-surface hidden border-l px-12 py-12 lg:block"
         >
           <div className="sticky top-12 max-w-[500px]">
             <div className="mb-10 grid grid-cols-[2.75rem_1fr_2.75rem] items-center">
               <span />
-              <BrandLink className="text-[3.25rem]" />
+              <BrandLink variant="full" className="h-40" />
               <div className="justify-self-end">
                 <CartBackLink />
               </div>
@@ -386,7 +386,7 @@ function CheckoutForm() {
 /** The single available option, shown as already chosen. */
 function Choice({ title, text, value }: { title: string; text: string; value?: string | null }) {
   return (
-    <div className="border-ink flex items-center gap-3.5 rounded-xl border bg-[#fafafa] px-4 py-3.5">
+    <div className="border-ink bg-surface flex items-center gap-3.5 rounded-xl border px-4 py-3.5">
       <span aria-hidden="true" className="border-ink size-5 shrink-0 rounded-full border-[6px]" />
       <div className="min-w-0 flex-1">
         <p className="text-ink">{title}</p>

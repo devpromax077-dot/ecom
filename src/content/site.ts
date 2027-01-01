@@ -1,17 +1,46 @@
 /**
  * Site content that will move to MongoDB (WebsiteSettings, NavigationMenu, Collection)
  * in M2 and M6. Components read it through this module only, so the swap is one file.
- * The brand name is a placeholder.
  */
 
 export const site = {
-  name: "Lumera Skin",
-  tagline: "A simple routine for brighter, even-looking skin.",
+  name: "Samiora by Sam",
+  /** For sentences. */
+  shortName: "Samiora",
+  tagline: "Be You ∞ Be Samiora",
+  /** For search engines and link previews. */
+  description:
+    "A simple routine for brighter, even-looking skin. Cash on delivery across Pakistan.",
   announcement: "Cash on delivery available across Pakistan",
 } as const;
 
+export type SocialNetwork = "whatsapp" | "instagram" | "tiktok" | "facebook";
+
+export const socialLinks: { network: SocialNetwork; label: string; href: string }[] = [
+  { network: "whatsapp", label: "WhatsApp", href: "https://wa.me/923473029166" },
+  {
+    network: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/samiora_bysam",
+  },
+  { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@samiorabysam" },
+  { network: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1JEuRjKBK8/" },
+];
+
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };
+
+export const skinCareLinks: NavLink[] = [
+  { label: "Face wash", href: "/collections/face-wash" },
+  { label: "Toners", href: "/collections/toner" },
+  { label: "Serums", href: "/collections/serums" },
+  { label: "Creams", href: "/collections/creams" },
+  { label: "Sun care", href: "/collections/sun-care" },
+];
+
+export const hairCareLinks: NavLink[] = [
+  { label: "Hair fall and dry scalp", href: "/collections/hair-fall-dry-scalp" },
+];
 
 export const primaryNav: NavItem[] = [
   {
@@ -19,13 +48,17 @@ export const primaryNav: NavItem[] = [
     href: "/shop",
     children: [
       { label: "All products", href: "/shop" },
-      { label: "Face wash", href: "/collections/face-wash" },
-      { label: "Toners", href: "/collections/toner" },
-      { label: "Serums", href: "/collections/serums" },
-      { label: "Creams", href: "/collections/creams" },
-      { label: "Sun care", href: "/collections/sun-care" },
+      { label: "Skin care", href: "/skin-care" },
+      { label: "Hair care", href: "/hair-care" },
+      { label: "Bundles", href: "/collections/bundles" },
     ],
   },
+  {
+    label: "Skin care",
+    href: "/skin-care",
+    children: [{ label: "All skin care", href: "/skin-care" }, ...skinCareLinks],
+  },
+  { label: "Hair care", href: "/hair-care" },
   { label: "Best sellers", href: "/best-sellers" },
   { label: "New arrivals", href: "/new-arrivals" },
   {
@@ -39,9 +72,27 @@ export const primaryNav: NavItem[] = [
       { label: "All collections", href: "/collections" },
     ],
   },
-  { label: "Hair care", href: "/collections/hair-care" },
-  { label: "Bundles", href: "/collections/bundles" },
-  { label: "Blog", href: "/blog" },
+];
+
+/**
+ * The menu behind the hamburger button. `barHref` names the header link whose submenu already
+ * holds a page, so the menu drops it once that link fits in the bar.
+ */
+export const menuLinks: (NavLink & { barHref?: string })[] = [
+  { label: "Shop all", href: "/shop" },
+  { label: "Skin care", href: "/skin-care" },
+  { label: "Hair care", href: "/hair-care" },
+  { label: "Best sellers", href: "/best-sellers" },
+  { label: "New arrivals", href: "/new-arrivals" },
+  { label: "Top selling", href: "/top-selling" },
+  { label: "Bundles", href: "/collections/bundles", barHref: "/shop" },
+  { label: "All collections", href: "/collections" },
+];
+
+export const shopperLinks: NavLink[] = [
+  { label: "Search", href: "/search" },
+  { label: "Your cart", href: "/cart" },
+  { label: "Your account", href: "/account" },
 ];
 
 /** Facts about how the shop works. Add only what is true today: no results or customer numbers. */
@@ -95,13 +146,12 @@ export const routineSteps: RoutineStep[] = [
 
 export const footerColumns: { heading: string; links: NavLink[] }[] = [
   {
-    heading: "Shop",
+    heading: "Concerns",
     links: [
-      { label: "Face wash", href: "/collections/face-wash" },
-      { label: "Serums", href: "/collections/serums" },
-      { label: "Creams", href: "/collections/creams" },
-      { label: "Hair care", href: "/collections/hair-care" },
-      { label: "Bundles", href: "/collections/bundles" },
+      { label: "Acne care", href: "/collections/acne-care" },
+      { label: "Dark spots", href: "/collections/dark-spots" },
+      { label: "Uneven tone", href: "/collections/uneven-tone" },
+      { label: "Hair fall and dry scalp", href: "/collections/hair-fall-dry-scalp" },
     ],
   },
   {

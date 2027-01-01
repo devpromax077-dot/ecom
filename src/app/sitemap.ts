@@ -6,6 +6,8 @@ import { getSitemapEntries } from "@/server/queries/storefront";
 const STATIC_PATHS = [
   "/",
   "/shop",
+  "/skin-care",
+  "/hair-care",
   "/collections",
   "/best-sellers",
   "/top-selling",

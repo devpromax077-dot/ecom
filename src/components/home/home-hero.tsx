@@ -9,10 +9,9 @@ const heroButton = "w-full text-sm tracking-[0.1em] uppercase sm:w-auto";
 /** Split hero: the offer on the left, a photo to the screen's edge on the right. */
 export function HomeHero() {
   return (
-    <section className="bg-surface grid lg:min-h-[min(46rem,calc(100svh-11rem))] lg:grid-cols-2">
+    <section className="bg-background grid lg:min-h-[min(46rem,calc(100svh-11rem))] lg:grid-cols-2">
       <div className="flex w-full flex-col justify-center px-4 py-12 sm:px-6 lg:ml-auto lg:max-w-[880px] lg:px-8 lg:py-14">
-        <p className="font-display text-primary flex items-center gap-4 text-sm font-semibold tracking-[0.14em] uppercase">
-          <span aria-hidden="true" className="bg-primary h-0.5 w-11" />
+        <p className="font-display text-primary text-sm font-semibold tracking-[0.14em] uppercase">
           Everyday skincare
         </p>
         <h1 className="text-hero mt-6 font-semibold">
@@ -22,7 +21,7 @@ export function HomeHero() {
           Start with the step you need, or build a complete routine from cleanser to sun care.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
-          <Button href="/best-sellers" size="lg" className={heroButton}>
+          <Button href="/best-sellers" variant="rose" size="lg" className={heroButton}>
             Shop best sellers
           </Button>
           <Button href="/collections" variant="secondary" size="lg" className={heroButton}>

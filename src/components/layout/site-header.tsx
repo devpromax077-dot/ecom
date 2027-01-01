@@ -2,32 +2,33 @@ import Link from "next/link";
 import { primaryNav, site } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { CartLink } from "@/components/cart/cart-link";
-import { SearchIcon, UserIcon } from "./icons";
+import { BrandMark } from "./brand-mark";
+import { SearchIcon } from "./icons";
 import { MobileNav } from "./mobile-nav";
 import { NavDropdown } from "./nav-dropdown";
+import { NAV_FIT } from "./nav-fit";
 
 const iconLink =
   "h-11 w-11 items-center justify-center rounded-control text-ink hover:bg-petal transition-colors";
 
 export function SiteHeader() {
   return (
-    <header className="border-divider sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
+    <header className="border-divider bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
       <Container className="flex h-16 max-w-[1760px] items-center justify-between gap-4 lg:h-20">
-        <div className="flex items-center gap-1 sm:gap-2">
-          <MobileNav />
+        <div className="flex items-center">
           <Link
             href="/"
-            className="font-display text-ink inline-flex min-h-11 items-center text-lg whitespace-nowrap min-[360px]:text-2xl"
+            className="inline-flex min-h-11 items-center"
             aria-label={`${site.name} home`}
           >
-            {site.name}
+            <BrandMark className="h-10 min-[360px]:h-12 lg:h-14" />
           </Link>
         </div>
 
-        <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-7 2xl:gap-11">
+        <nav aria-label="Primary" className="hidden min-[480px]:block">
+          <ul className="flex items-center gap-6 min-[1400px]:gap-7 2xl:gap-11">
             {primaryNav.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className={NAV_FIT[item.href]?.bar}>
                 {item.children ? (
                   <NavDropdown label={item.label} links={item.children} />
                 ) : (
@@ -47,14 +48,8 @@ export function SiteHeader() {
           <Link href="/search" aria-label="Search" className={`${iconLink} inline-flex`}>
             <SearchIcon />
           </Link>
-          <Link
-            href="/account"
-            aria-label="Account"
-            className={`${iconLink} hidden sm:inline-flex`}
-          >
-            <UserIcon />
-          </Link>
           <CartLink />
+          <MobileNav />
         </div>
       </Container>
     </header>

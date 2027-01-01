@@ -13,7 +13,7 @@ import { SAMPLE_BUNDLES, SAMPLE_PRODUCTS, sampleImagePath } from "../src/server/
 
 const SIZE = 1000;
 const OUT_DIR = path.join(process.cwd(), "public", "samples");
-const BRAND = "LUMERA";
+const BRAND = "SAMIORA";
 
 const INK = "#1C1A19";
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -87,7 +87,7 @@ function label(name: string, y: number, width: number): string {
     )
     .join("");
   return (
-    `<text x="0" y="${y}" text-anchor="middle" font-family="${SERIF}" font-size="${width / 5}" letter-spacing="3" fill="${INK}">${BRAND}</text>` +
+    `<text x="0" y="${y}" text-anchor="middle" font-family="${SERIF}" font-size="${width / 6}" letter-spacing="3" fill="${INK}">${BRAND}</text>` +
     `<rect x="-22" y="${y + 18}" width="44" height="2" fill="${INK}" fill-opacity="0.6"/>` +
     text
   );

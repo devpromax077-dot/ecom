@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ArticleTeasers } from "@/components/home/article-teasers";
 import { CampaignBanner } from "@/components/home/campaign-banner";
 import { CollectionTiles } from "@/components/home/collection-tiles";
 import { FaqTeaser } from "@/components/home/faq-teaser";
@@ -37,12 +36,6 @@ export default function HomePage() {
       <Reveal>
         <FaqTeaser />
       </Reveal>
-
-      <Suspense fallback={null}>
-        <Reveal>
-          <ArticleTeasers />
-        </Reveal>
-      </Suspense>
     </>
   );
 }

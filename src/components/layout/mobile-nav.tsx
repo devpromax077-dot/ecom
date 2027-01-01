@@ -2,15 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { footerColumns, primaryNav } from "@/content/site";
+import {
+  footerColumns,
+  menuLinks,
+  shopperLinks,
+  skinCareLinks,
+  type NavLink,
+} from "@/content/site";
 import { CloseIcon, MenuIcon } from "./icons";
+import { MENU_HIDDEN, NAV_FIT } from "./nav-fit";
+import { SocialLinks } from "./social-links";
 
-/** Submenus from the desktop header are listed as their own groups here. */
-const menuColumns = [
-  ...primaryNav.flatMap((item) =>
-    item.children ? [{ heading: item.label, links: item.children }] : [],
-  ),
-  ...footerColumns.filter((column) => column.heading !== "Shop"),
+/** A group or link tied to a header link leaves the menu when that link shows in the bar. */
+const menuColumns: { heading: string; links: NavLink[]; barHref?: string }[] = [
+  { heading: "Skin care range", links: skinCareLinks, barHref: "/skin-care" },
+  ...footerColumns,
+  { heading: "Your order", links: shopperLinks },
 ];
 
 export function MobileNav() {
@@ -25,22 +32,33 @@ export function MobileNav() {
     const trigger = triggerRef.current;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    // Links already in the header bar are hidden here, so focus the first one that shows.
+    Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a") ?? [])
+      .find((link) => link.getClientRects().length > 0)
+      ?.focus();
 
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
     }
+    // The header bar stays usable above the menu, so using it closes the menu.
+    function onClick(event: MouseEvent) {
+      const target = event.target as Node;
+      if (!panelRef.current?.contains(target) && !trigger?.contains(target)) setOpen(false);
+    }
     document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
 
     return () => {
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
-      trigger?.focus();
+      document.removeEventListener("click", onClick);
+      // Give focus back, unless the shopper has already moved on to something in the header bar.
+      if (document.activeElement === document.body) trigger?.focus();
     };
   }, [open]);
 
   return (
-    <div className="xl:hidden">
+    <div className={`ml-1 ${MENU_HIDDEN}`}>
       <button
         ref={triggerRef}
         type="button"
@@ -53,6 +71,7 @@ export function MobileNav() {
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
 
+      {/* Hangs from the sticky header: its blur makes "fixed" relative to the header, not the screen. */}
       {open ? (
         <div
           id={panelId}
@@ -60,16 +79,19 @@ export function MobileNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="drawer-in fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-white px-4 pt-4 pb-24 lg:top-20 xl:hidden"
+          className="drawer-in bg-background absolute inset-x-0 top-full z-50 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 pt-4 pb-28 sm:px-6 lg:h-[calc(100dvh-5rem)]"
         >
           <nav aria-label="Mobile">
-            <ul className="divide-divider flex flex-col divide-y">
-              {primaryNav.map((item) => (
-                <li key={item.href}>
+            <ul className="grid gap-x-6 sm:grid-cols-2">
+              {menuLinks.map((item) => (
+                <li
+                  key={item.href}
+                  className={`border-divider border-b ${NAV_FIT[item.barHref ?? item.href]?.menu ?? ""}`}
+                >
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="text-ink flex min-h-12 items-center text-lg font-semibold"
+                    className="font-display text-ink hover:text-primary flex min-h-12 items-center text-lg font-semibold"
                   >
                     {item.label}
                   </Link>
@@ -77,19 +99,22 @@ export function MobileNav() {
               ))}
             </ul>
 
-            <div className="mt-8 space-y-8">
+            <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3">
               {menuColumns.map((column) => (
-                <section key={column.heading}>
-                  <h2 className="text-muted text-xs font-semibold tracking-wider uppercase">
+                <section
+                  key={column.heading}
+                  className={column.barHref ? NAV_FIT[column.barHref]?.menu : undefined}
+                >
+                  <h2 className="text-primary font-sans text-xs font-bold tracking-wider uppercase">
                     {column.heading}
                   </h2>
-                  <ul className="mt-3 space-y-1">
+                  <ul className="mt-2">
                     {column.links.map((link) => (
                       <li key={link.href}>
                         <Link
                           href={link.href}
                           onClick={() => setOpen(false)}
-                          className="text-ink flex min-h-11 items-center text-base"
+                          className="text-ink hover:text-primary flex min-h-11 items-center text-base"
                         >
                           {link.label}
                         </Link>
@@ -100,6 +125,9 @@ export function MobileNav() {
               ))}
             </div>
           </nav>
+          <div className="bg-primary rounded-card mt-10 flex justify-center px-4 py-5 [&_:focus-visible]:outline-white">
+            <SocialLinks />
+          </div>
         </div>
       ) : null}
     </div>

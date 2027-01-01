@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/content/site";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/admin/print-button";
 import { formatPKR } from "@/lib/money";
@@ -27,7 +28,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
 
       <header className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p className="font-display text-primary text-2xl">Lumera Skin</p>
+          <p className="font-display text-primary text-2xl">{site.name}</p>
           <p className="text-muted text-sm">Cash on delivery order</p>
         </div>
         <div className="text-right text-sm">

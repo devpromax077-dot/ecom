@@ -1,4 +1,4 @@
-# Lumera Skin
+# Samiora by Sam
 
 A skincare store for Pakistan, built with Next.js (App Router), React, TypeScript, Tailwind CSS, MongoDB and Mongoose. The brand name and all sample content are placeholders.
 

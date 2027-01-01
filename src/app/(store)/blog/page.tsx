@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { site } from "@/content/site";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/store/page-intro";
 import { ListingSkeleton } from "@/components/store/skeletons";
@@ -8,7 +9,7 @@ import type { RawSearchParams } from "@/lib/storefront-rules";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Routine guides and ingredient notes from the Lumera Skin team.",
+  description: `Routine guides and ingredient notes from the ${site.shortName} team.`,
   alternates: { canonical: "/blog" },
 };
 

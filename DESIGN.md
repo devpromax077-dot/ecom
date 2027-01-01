@@ -2,25 +2,32 @@
 
 Direction: **Routine-first.** The store's organising idea is the five-step routine (Cleanse, Tone, Treat, Moisturise, Protect). Shoppers see products as steps they can complete, not as an endless grid.
 
-Look: white and warm off-white, near-black buttons, crimson accents, square corners, large studio product shots on light grey. The layout follows a reference the owner chose; name, copy and images are our own.
+Look: blush pages with white cards, near-black buttons, burgundy accents, square corners, large studio product shots. The name, tagline, logo colours and background are the owner's. The layout follows a reference the owner chose; copy and images are our own.
 
 ## Colour
 
-| Token         | Hex                    | Role                                 |
-| ------------- | ---------------------- | ------------------------------------ |
-| primary       | #A8262F                | links, accents, homepage strip       |
-| primary-hover | #861C24                | hover and pressed primary            |
-| ink           | #1C1A19                | headings, body text, primary buttons |
-| accent        | #F2B441                | badges (always with ink text)        |
-| petal         | #F6E9E5                | hover fills, image placeholders      |
-| surface       | #FAF7F2                | hero and alternating sections        |
-| muted         | #5F5955                | secondary text                       |
-| line          | #857D78                | control borders (non-text)           |
-| divider       | #E8E3DC                | hairlines                            |
-| success       | #1F6B4A                | confirmations                        |
-| danger        | #B3261E, hover #8F1D17 | errors, destructive actions          |
+| Token         | Hex                    | Role                                                     |
+| ------------- | ---------------------- | -------------------------------------------------------- |
+| background    | #E2C1B8                | page background (owner's choice)                         |
+| primary       | #851133                | logo, links, accents, homepage strip                     |
+| primary-hover | #690C27                | hover and pressed primary                                |
+| leaf          | #7C963A                | the leaves in the logo only: too light for text on blush |
+| rose          | #B0305C, hover #8F2249 | main homepage button                                     |
+| ink           | #1C1A19                | headings, body text, primary buttons                     |
+| accent        | #F2B441                | badges (always with ink text)                            |
+| petal         | #F6E9E5                | hover fills, image placeholders                          |
+| surface       | #F4E6E1                | panels and alternating sections                          |
+| muted         | #544844                | secondary text                                           |
+| line          | #75645E                | control borders (non-text)                               |
+| divider       | #D3AEA3                | hairlines                                                |
+| success       | #17573B                | confirmations                                            |
+| danger        | #9C1C15, hover #7C140F | errors, destructive actions                              |
 
-Every text pairing is at least 4.5:1 (WCAG AA).
+Every text pairing is at least 4.5:1 (WCAG AA), on white and on blush.
+
+## Logo
+
+`BrandMark` shows the owner's logo, traced to SVG in `public/brand/`: `full` (checkout), `light` (burgundy footer) and `wide` (header; emblem beside the name so it stays readable in a short bar).
 
 ## Type
 
@@ -38,9 +45,9 @@ Every text pairing is at least 4.5:1 (WCAG AA).
 ## Components (M1)
 
 - **Button:** primary, secondary, tertiary, destructive. Sizes 40, 48, 56px. Minimum 44px tap target on mobile.
-- **Header:** sticky, 64px mobile and 80px desktop. Desktop nav inline; mobile opens a full-screen dialog with Escape-to-close, focus moved in and back out, and scroll lock.
+- **Header:** sticky, 64px mobile and 80px desktop. As the screen narrows, links move from the bar into the menu one at a time (`nav-fit.ts`). The menu button sits on the right and opens a full-screen dialog with Escape-to-close, focus moved in and back out, and scroll lock.
 - **Mobile tab bar:** Home, Search, Wishlist, Cart. Respects the device's bottom safe area.
-- **Footer:** three link columns plus brand line.
+- **Footer:** burgundy with blush text, with the logo, tagline, social icons and three link columns.
 
 ## Motion
 
@@ -48,7 +55,7 @@ Limited to transitions in M1 (colour, shadow, 200ms). GSAP sequences (hero entra
 
 ## Accessibility
 
-- Visible focus ring (2px crimson) on every interactive element.
+- Visible focus ring (2px burgundy) on every interactive element.
 - Skip link is the first focusable item.
 - Icon-only controls have `aria-label`.
 - Mobile dialog traps no focus yet (single-page dialog with Escape); to be hardened in M8.

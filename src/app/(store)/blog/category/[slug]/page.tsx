@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { site } from "@/content/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/store/page-intro";
@@ -31,7 +32,7 @@ export async function generateMetadata({
   if (!listing?.category) return { title: "Category not found", robots: { index: false } };
   return {
     title: `${listing.category.name} articles`,
-    description: `Articles on ${listing.category.name.toLowerCase()} from the Lumera Skin team.`,
+    description: `Articles on ${listing.category.name.toLowerCase()} from the ${site.shortName} team.`,
     alternates: { canonical: `/blog/category/${listing.category.slug}` },
   };
 }

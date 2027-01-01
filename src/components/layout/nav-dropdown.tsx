@@ -53,14 +53,14 @@ export function NavDropdown({ label, links }: { label: string; links: NavLink[] 
       <ul
         id={panelId}
         hidden={!open}
-        className="border-divider absolute top-full -left-5 z-50 min-w-60 border bg-white py-3 shadow-md"
+        className="border-primary/30 border-t-primary bg-background absolute top-full -left-5 z-50 min-w-60 border border-t-2 py-3 shadow-md"
       >
         {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-ink hover:bg-surface hover:text-primary flex min-h-11 items-center px-5 text-base"
+              className="text-ink hover:bg-primary focus-visible:bg-primary flex min-h-11 items-center px-5 text-base transition-colors hover:text-white focus-visible:text-white"
             >
               {link.label}
             </Link>

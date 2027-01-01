@@ -13,27 +13,33 @@ export function FaqTeaser() {
             Questions, answered
           </h2>
           <div className="mt-8">
-            <Button href="/faq" variant="secondary">
+            <Button href="/faq" variant="rose">
               All questions
             </Button>
           </div>
         </div>
-        <div className="grid gap-3">
-          {homeFaq.map((item) => (
+        <div className="grid content-start gap-3">
+          {homeFaq.map((item, index) => (
+            // A shared name lets only one answer stay open at a time.
             <details
               key={item.question}
-              className="group rounded-card border-divider border bg-white p-5"
+              name="home-faq"
+              open={index === 0}
+              className="group rounded-card border-primary/45 open:border-primary open:bg-primary hover:border-primary border transition-colors"
             >
-              <summary className="text-ink flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              <summary className="font-display text-ink group-open:text-background flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg font-semibold group-open:outline-white sm:px-6 sm:text-xl [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <span
                   aria-hidden="true"
-                  className="text-primary text-xl transition-transform group-open:rotate-45"
+                  className="bg-primary text-background group-open:bg-background group-open:text-primary flex size-8 shrink-0 items-center justify-center rounded-full transition-colors"
                 >
-                  +
+                  <svg viewBox="0 0 14 14" className="size-3" stroke="currentColor" strokeWidth="2">
+                    <path d="M0 7h14" />
+                    <path d="M7 0v14" className="group-open:hidden" />
+                  </svg>
                 </span>
               </summary>
-              <p className="text-muted mt-3 leading-relaxed">{item.answer}</p>
+              <p className="text-background px-5 pb-6 leading-relaxed sm:px-6">{item.answer}</p>
             </details>
           ))}
         </div>

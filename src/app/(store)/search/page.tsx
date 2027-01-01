@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { site } from "@/content/site";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -10,7 +11,7 @@ import { parseListingParams, type RawSearchParams } from "@/lib/storefront-rules
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search the Lumera Skin range by name, keyword or SKU.",
+  description: `Search the ${site.shortName} range by name, keyword or SKU.`,
   // Search result pages add no value to search engines and would multiply indexable URLs.
   robots: { index: false, follow: true },
 };

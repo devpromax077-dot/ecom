@@ -88,9 +88,9 @@ export const SAMPLE_POSTS: {
 export const SAMPLE_PAGES = [
   {
     slug: "about",
-    title: "About Lumera Skin",
+    title: "About Samiora by Sam",
     body: [
-      "Lumera Skin is a placeholder name used while the store is being built. Replace this page with your own story before launch.",
+      "Samiora by Sam is an online skincare shop in Pakistan. This page is sample text: replace it with your own story before launch.",
       "## What we do",
       "We sell skincare for everyday routines, with clear labels and honest product information. Add what makes your store different here.",
       "## Get in touch",

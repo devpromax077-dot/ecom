@@ -4,19 +4,21 @@
  * Design tokens. Values mirror DESIGN.md; change them here, not in components.
  */
 @theme {
-  --color-primary: #a8262f;
-  --color-primary-hover: #861c24;
+  --color-primary: #851133;
+  --color-primary-hover: #690c27;
+  --color-rose: #b0305c;
+  --color-rose-hover: #8f2249;
   --color-ink: #1c1a19;
   --color-accent: #f2b441;
   --color-petal: #f6e9e5;
-  --color-surface: #faf7f2;
-  --color-background: #ffffff;
-  --color-muted: #5f5955;
-  --color-line: #857d78;
-  --color-divider: #e8e3dc;
-  --color-success: #1f6b4a;
-  --color-danger: #b3261e;
-  --color-danger-hover: #8f1d17;
+  --color-surface: #f4e6e1;
+  --color-background: #e2c1b8;
+  --color-muted: #544844;
+  --color-line: #75645e;
+  --color-divider: #d3aea3;
+  --color-success: #17573b;
+  --color-danger: #9c1c15;
+  --color-danger-hover: #7c140f;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -43,7 +45,7 @@
 
 @layer base {
   html {
-    background: var(--color-background, #ffffff);
+    background: var(--color-background);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
   }
@@ -61,6 +63,12 @@
     font-weight: 500;
     color: var(--color-ink);
     text-wrap: balance;
+  }
+
+  /* The open list of a select box, where the browser allows styling it. */
+  option {
+    background-color: var(--color-background);
+    color: var(--color-ink);
   }
 
   :focus-visible {

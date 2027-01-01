@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { site } from "@/content/site";
 import { TrackOrderForm } from "@/components/orders/track-order-form";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Track your order",
-  description:
-    "Check the status of your Lumera Skin order with your order number and phone number.",
+  description: `Check the status of your ${site.shortName} order with your order number and phone number.`,
   robots: { index: false, follow: false },
 };
 

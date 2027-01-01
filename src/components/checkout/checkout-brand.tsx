@@ -3,14 +3,20 @@ import { BrandMark } from "@/components/layout/brand-mark";
 import { BagIcon } from "@/components/layout/icons";
 import { site } from "@/content/site";
 
-export function BrandLink({ className = "" }: { className?: string }) {
+export function BrandLink({
+  className,
+  variant,
+}: {
+  className?: string;
+  variant?: "full" | "wide";
+}) {
   return (
     <Link
       href="/"
       aria-label={`${site.name} home`}
       className="inline-flex min-h-11 items-center justify-center"
     >
-      <BrandMark className={className} />
+      <BrandMark variant={variant} className={className} />
     </Link>
   );
 }
@@ -31,9 +37,9 @@ export function CartBackLink() {
 export function CheckoutHeader({ className = "" }: { className?: string }) {
   return (
     <header
-      className={`border-divider flex h-20 items-center justify-between border-b bg-white px-4 sm:px-6 lg:px-12 ${className}`}
+      className={`border-divider bg-background flex h-20 items-center justify-between border-b px-4 sm:px-6 lg:px-12 ${className}`}
     >
-      <BrandLink className="text-2xl" />
+      <BrandLink />
       <CartBackLink />
     </header>
   );

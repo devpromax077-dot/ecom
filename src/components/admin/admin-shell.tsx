@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/content/site";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { SignOutButton } from "./sign-out-button";
@@ -20,7 +21,7 @@ export function AdminShell({ userName, children }: { userName: string; children:
         <Container className="flex flex-wrap items-center justify-between gap-3 py-3">
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/admin/products" className="text-ink font-display min-h-11 text-lg">
-              Lumera Skin admin
+              {site.shortName} admin
             </Link>
             <nav aria-label="Admin">
               <ul className="flex flex-wrap gap-1">

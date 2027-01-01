@@ -264,7 +264,7 @@ export const SAMPLE_COUPON = {
 
 export const SAMPLE_SETTINGS = {
   website: {
-    brandName: "Lumera Skin",
+    brandName: "Samiora by Sam",
     tagline: "A simple routine, step by step.",
     announcement: "Sample store: cash on delivery across Pakistan.",
   },

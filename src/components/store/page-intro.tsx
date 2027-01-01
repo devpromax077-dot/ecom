@@ -14,7 +14,7 @@ export function PageIntro({
   wide?: boolean;
 }) {
   return (
-    <header className="bg-surface border-divider border-b">
+    <header className="bg-background border-divider border-b">
       <Container className={`py-10 lg:py-14 ${wide ? "max-w-[1760px]" : ""}`}>
         {crumbs ? <Breadcrumbs items={crumbs} /> : null}
         <h1 className="text-h1 mt-4 max-w-3xl">{title}</h1>

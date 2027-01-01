@@ -12,7 +12,7 @@ export function ProductCard({ product, priority = false }: { product: Card; prio
   const saving = discountPercent(product.price, product.compareAt);
   const badge = saving > 0 ? `Save ${saving}%` : product.bestseller ? "Best seller" : null;
   return (
-    <li className="rounded-card flex min-w-0 flex-col overflow-hidden bg-[#f4f4f4]">
+    <li className="rounded-card flex min-w-0 flex-col overflow-hidden bg-white">
       <Link href={`/products/${product.slug}`} className="group block flex-1">
         <div className="relative aspect-square overflow-hidden">
           {product.image ? (

@@ -55,7 +55,7 @@ export function OrderSummary({ status, pricing, updating, refresh }: CartPricing
               <div className="relative size-20 overflow-hidden rounded-xl border-2 border-white bg-[#f0f0f0] shadow-sm">
                 {line.image ? <StoreImage src={line.image} alt="" sizes="80px" /> : null}
               </div>
-              <span className="bg-ink absolute -top-2 -right-2 grid h-6 min-w-6 place-items-center rounded-lg px-1.5 text-xs font-bold text-white tabular-nums">
+              <span className="bg-primary absolute -top-2 -right-2 grid h-6 min-w-6 place-items-center rounded-lg px-1.5 text-xs font-bold text-white tabular-nums">
                 <span className="sr-only">Quantity </span>
                 {line.quantity}
               </span>

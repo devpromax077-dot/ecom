@@ -53,7 +53,7 @@ export function NavDropdown({ label, links }: { label: string; links: NavLink[] 
       <ul
         id={panelId}
         hidden={!open}
-        className="border-primary/30 border-t-primary bg-background absolute top-full -left-5 z-50 min-w-60 border border-t-2 py-3 shadow-md"
+        className="rounded-control border-primary/30 bg-background absolute top-full -left-5 z-50 min-w-60 overflow-hidden border py-2 shadow-md"
       >
         {links.map((link) => (
           <li key={link.label}>

@@ -110,7 +110,7 @@ export function OrderSummary({
 
         <aside className="space-y-8">
           <section
-            className="border-line rounded-card space-y-3 border p-6"
+            className="rounded-card space-y-3 bg-white p-6 shadow-sm"
             aria-labelledby="totals-heading"
           >
             <h2 id="totals-heading" className="text-h3">
@@ -143,7 +143,7 @@ export function OrderSummary({
           </section>
 
           <section
-            className="border-line rounded-card space-y-2 border p-6 text-sm"
+            className="rounded-card space-y-2 bg-white p-6 text-sm shadow-sm"
             aria-labelledby="delivery-heading"
           >
             <h2 id="delivery-heading" className="text-h3">

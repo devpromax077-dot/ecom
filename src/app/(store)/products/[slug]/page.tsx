@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { routineSteps } from "@/content/site";
 import { Container } from "@/components/ui/container";
-import { Breadcrumbs, type Crumb } from "@/components/store/breadcrumbs";
 import { JsonLd } from "@/components/store/json-ld";
 import { ProductDetails } from "@/components/product/product-details";
 import { ProductGallery } from "@/components/product/product-gallery";
@@ -44,22 +43,15 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
 
   const step = routineSteps.find((item) => item.key === product.routineStep);
-  const crumbs: Crumb[] = [
-    { label: "Home", href: "/" },
-    { label: "Shop", href: "/shop" },
+  // Search engines still get the page's place in the shop; nothing is shown on the page.
+  const structured = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Shop", path: "/shop" },
     ...(product.category
-      ? [{ label: product.category.name, href: `/shop?category=${product.category.slug}` }]
+      ? [{ name: product.category.name, path: `/shop?category=${product.category.slug}` }]
       : []),
-    { label: product.name },
-  ];
-
-  const structured = breadcrumbJsonLd(
-    crumbs.flatMap((crumb) =>
-      crumb.href
-        ? [{ name: crumb.label, path: crumb.href }]
-        : [{ name: crumb.label, path: `/products/${product.slug}` }],
-    ),
-  );
+    { name: product.name, path: `/products/${product.slug}` },
+  ]);
 
   return (
     <>
@@ -77,12 +69,10 @@ export default async function ProductPage({ params }: Props) {
       <JsonLd data={structured} />
 
       <Container className="pt-8 pb-24">
-        <Breadcrumbs items={crumbs} />
-
-        <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[0.85fr_1fr] lg:gap-8">
           <ProductGallery images={product.images} name={product.name} />
 
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="rounded-card bg-white p-5 shadow-sm sm:p-8 lg:sticky lg:top-28 lg:self-start">
             {step ? (
               <Link
                 href={step.href}
@@ -96,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
               <p className="text-muted mt-4 text-lg">{product.shortDescription}</p>
             ) : null}
 
-            <div className="mt-8">
+            <div className="mt-6">
               <PurchasePanel
                 productId={product.id}
                 variants={product.variants}

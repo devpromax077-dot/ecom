@@ -84,6 +84,21 @@ export function parseBlocks(source: string): Block[] {
   return blocks;
 }
 
+/** Splits a page at its "## " headings, for pages shown as a list of questions. */
+export function splitSections(source: string): {
+  intro: string;
+  sections: { title: string; body: string }[];
+} {
+  const [intro = "", ...rest] = source.replace(/\r\n?/g, "\n").split(/^[ \t]*## +/m);
+  return {
+    intro: intro.trim(),
+    sections: rest.map((part) => {
+      const [title = "", ...body] = part.split("\n");
+      return { title: title.trim(), body: body.join("\n").trim() };
+    }),
+  };
+}
+
 /** Plain text for summaries and reading time, with markup removed. */
 export function plainText(source: string): string {
   return source

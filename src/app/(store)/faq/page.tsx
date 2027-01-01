@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { StaticPageView, staticPageMetadata } from "@/components/content/static-page";
+import { FaqPageView, staticPageMetadata } from "@/components/content/static-page";
 import { getPublishedPage } from "@/server/queries/content";
 
 /**
@@ -16,5 +16,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const page = await getPublishedPage("faq");
   if (!page) notFound();
-  return <StaticPageView page={page} crumb="FAQ" />;
+  return <FaqPageView page={page} />;
 }

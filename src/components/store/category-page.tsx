@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import type { NavLink } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -33,39 +32,19 @@ export function CategoryPage({
           { name: title, path },
         ])}
       />
-      <PageIntro
-        wide
-        title={title}
-        text={text}
-        crumbs={[{ label: "Home", href: "/" }, { label: title }]}
-      />
-      <Container className="max-w-[1760px] pt-8 pb-24">
-        <nav aria-label={`${title} ranges`}>
-          <ul className="flex flex-wrap gap-2.5">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="border-line text-ink hover:border-primary hover:text-primary inline-flex min-h-11 items-center rounded-full border bg-white px-5 text-sm font-semibold transition-colors"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="mt-10">
-          <Suspense fallback={<ListingSkeleton />}>
-            <ListingView
-              basePath={path}
-              scope={{ categorySlug: slug }}
-              defaultSort="featured"
-              searchParams={searchParams}
-              emptyTitle={`No ${title.toLowerCase()} products to show`}
-              emptyHint="Try clearing a filter, or browse the full range."
-            />
-          </Suspense>
-        </div>
+      <PageIntro title={title} text={text} />
+      <Container className="pt-7 pb-16">
+        <Suspense fallback={<ListingSkeleton />}>
+          <ListingView
+            basePath={path}
+            scope={{ categorySlug: slug }}
+            defaultSort="featured"
+            searchParams={searchParams}
+            rangeLinks={links}
+            emptyTitle={`No ${title.toLowerCase()} products to show`}
+            emptyHint="Try clearing a filter, or browse the full range."
+          />
+        </Suspense>
       </Container>
     </>
   );

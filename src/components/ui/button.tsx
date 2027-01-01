@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode, MouseEventHandler } from "react";
 
-type Variant = "primary" | "rose" | "secondary" | "tertiary" | "destructive";
+type Variant = "primary" | "secondary" | "tertiary" | "destructive";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -9,9 +9,8 @@ const base =
   "disabled:cursor-not-allowed disabled:opacity-50 select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-primary rounded-control",
-  rose: "bg-rose text-white hover:bg-rose-hover rounded-control",
-  secondary: "border border-ink bg-white text-ink hover:bg-petal rounded-control",
+  primary: "bg-rose text-white hover:bg-rose-hover rounded-control",
+  secondary: "border border-primary bg-white text-primary hover:bg-petal rounded-control",
   tertiary: "text-primary underline underline-offset-4 hover:text-primary-hover",
   destructive: "bg-danger text-white hover:bg-danger-hover rounded-control",
 };

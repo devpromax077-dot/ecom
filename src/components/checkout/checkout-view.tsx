@@ -277,7 +277,7 @@ function CheckoutForm() {
                   type="checkbox"
                   name="remember"
                   defaultChecked={saved !== null}
-                  className="accent-ink size-5"
+                  className="accent-primary size-5"
                 />
                 Save this information for next time
               </label>
@@ -328,7 +328,7 @@ function CheckoutForm() {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="bg-ink hover:bg-primary h-15 w-full cursor-pointer rounded-xl text-lg font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                className="bg-rose hover:bg-rose-hover h-15 w-full cursor-pointer rounded-xl text-lg font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? "Placing your order…" : "Complete order"}
               </button>
@@ -386,8 +386,11 @@ function CheckoutForm() {
 /** The single available option, shown as already chosen. */
 function Choice({ title, text, value }: { title: string; text: string; value?: string | null }) {
   return (
-    <div className="border-ink bg-surface flex items-center gap-3.5 rounded-xl border px-4 py-3.5">
-      <span aria-hidden="true" className="border-ink size-5 shrink-0 rounded-full border-[6px]" />
+    <div className="border-primary flex items-center gap-3.5 rounded-xl border bg-white px-4 py-3.5">
+      <span
+        aria-hidden="true"
+        className="border-primary size-5 shrink-0 rounded-full border-[6px]"
+      />
       <div className="min-w-0 flex-1">
         <p className="text-ink">{title}</p>
         <p className="text-muted text-sm">{text}</p>

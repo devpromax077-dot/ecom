@@ -18,7 +18,7 @@ export default function CollectionsPage() {
   return (
     <>
       <PageIntro title="Collections" text="Browse by routine step, by concern, or by range." />
-      <Container className="pt-10 pb-24">
+      <Container className="pt-7 pb-16">
         <Suspense fallback={<ListingSkeleton />}>
           <CollectionSections />
         </Suspense>
@@ -64,7 +64,7 @@ async function CollectionSections() {
             By concern
           </h2>
           <div className="mt-8">
-            <CollectionTiles collections={concerns} />
+            <CollectionTiles collections={concerns} columns={4} />
           </div>
         </section>
       ) : null}
@@ -74,7 +74,7 @@ async function CollectionSections() {
             Ranges and bundles
           </h2>
           <div className="mt-8">
-            <CollectionTiles collections={ranges} />
+            <CollectionTiles collections={ranges} columns={4} />
           </div>
         </section>
       ) : null}

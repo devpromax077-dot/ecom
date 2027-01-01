@@ -41,12 +41,6 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   const collection = await getCollection(slug);
   if (!collection) notFound();
 
-  const crumbs = [
-    { label: "Home", href: "/" },
-    { label: "Collections", href: "/collections" },
-    { label: collection.name },
-  ];
-
   return (
     <>
       <JsonLd
@@ -56,13 +50,8 @@ export default async function CollectionPage({ params, searchParams }: Props) {
           { name: collection.name, path: `/collections/${collection.slug}` },
         ])}
       />
-      <PageIntro
-        wide
-        title={collection.name}
-        text={collection.description || undefined}
-        crumbs={crumbs}
-      />
-      <Container className="max-w-[1760px] pt-10 pb-24">
+      <PageIntro title={collection.name} text={collection.description || undefined} />
+      <Container className="pt-7 pb-16">
         <Suspense fallback={<ListingSkeleton />}>
           <ListingView
             basePath={`/collections/${collection.slug}`}

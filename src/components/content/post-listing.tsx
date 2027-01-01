@@ -27,7 +27,7 @@ export async function PostListing({ categorySlug, page }: { categorySlug?: strin
       ) : null}
 
       {!listing || listing.posts.length === 0 ? (
-        <div className="border-line rounded-card border bg-white p-10 text-center">
+        <div className="rounded-card bg-white p-10 text-center shadow-sm">
           <p className="text-ink font-semibold">No articles here yet.</p>
           <p className="text-muted mt-2">Check back soon, or browse the shop in the meantime.</p>
         </div>

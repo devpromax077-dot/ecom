@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { routineSteps } from "@/content/site";
+import { routineSteps, type NavLink } from "@/content/site";
 import { inputClass } from "@/components/ui/field";
 import { PRICE_BANDS, type ListingParams } from "@/lib/storefront-rules";
 
@@ -11,33 +11,35 @@ export function ListingFilters({
   basePath,
   params,
   categories,
+  rangeLinks,
   showCategories,
-  searchMode,
   hasActiveFilters,
 }: {
   basePath: string;
   params: ListingParams;
   categories: { slug: string; name: string }[];
+  rangeLinks: NavLink[];
   showCategories: boolean;
-  searchMode: boolean;
   hasActiveFilters: boolean;
 }) {
   return (
-    <div className="space-y-8">
-      {searchMode ? (
-        <div>
-          <label htmlFor="q" className={labelClass}>
-            Search
-          </label>
-          <input
-            id="q"
-            name="q"
-            type="search"
-            defaultValue={params.q}
-            placeholder="Name, SKU or keyword"
-            className={selectClass}
-          />
-        </div>
+    <div className="grid gap-5 sm:grid-cols-2">
+      {rangeLinks.length > 0 ? (
+        <nav aria-label="Product types" className="sm:col-span-2">
+          <p className={labelClass}>Product type</p>
+          <ul className="flex flex-wrap gap-2">
+            {rangeLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="border-line text-ink hover:border-primary hover:text-primary inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-semibold transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       ) : null}
 
       {showCategories ? (
@@ -89,7 +91,7 @@ export function ListingFilters({
         </select>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 self-end sm:min-h-11">
         <input
           id="stock"
           name="stock"
@@ -103,10 +105,10 @@ export function ListingFilters({
         </label>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 sm:col-span-2">
         <button
           type="submit"
-          className="bg-ink hover:bg-primary rounded-control h-12 font-semibold text-white transition-colors"
+          className="bg-rose hover:bg-rose-hover rounded-control h-12 font-semibold text-white transition-colors"
         >
           Show results
         </button>

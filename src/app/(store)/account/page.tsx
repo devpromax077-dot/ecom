@@ -36,14 +36,14 @@ export default async function AccountPage() {
           Your orders
         </h2>
         {orders.length === 0 ? (
-          <div className="border-line rounded-card mt-6 border p-8">
+          <div className="rounded-card mt-6 bg-white p-8 shadow-sm">
             <p className="text-ink font-semibold">No orders yet.</p>
             <div className="mt-4">
               <Button href="/shop">Start shopping</Button>
             </div>
           </div>
         ) : (
-          <ul className="divide-divider border-line rounded-card mt-6 divide-y border">
+          <ul className="divide-divider rounded-card mt-6 divide-y overflow-hidden bg-white shadow-sm">
             {orders.map((order) => (
               <li key={order.number}>
                 <Link

@@ -16,11 +16,10 @@ export default function ShopPage({ searchParams }: { searchParams: Promise<RawSe
   return (
     <>
       <PageIntro
-        wide
         title="Shop all products"
         text="Every product in the range, by routine step and price."
       />
-      <Container className="max-w-[1760px] pt-10 pb-24">
+      <Container className="pt-7 pb-16">
         <Suspense fallback={<ListingSkeleton />}>
           <ListingView
             basePath="/shop"

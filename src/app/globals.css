@@ -34,13 +34,13 @@
   --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --text-h3--line-height: 1.25;
 
-  --radius-control: 2px;
-  --radius-card: 2px;
+  --radius-control: 12px;
+  --radius-card: 18px;
 
-  --shadow-sm: 0 1px 2px rgb(28 26 25 / 0.06);
-  --shadow-md: 0 8px 24px rgb(28 26 25 / 0.1);
+  --shadow-sm: 0 2px 8px rgb(105 12 39 / 0.07);
+  --shadow-md: 0 14px 34px rgb(105 12 39 / 0.16);
 
-  --container-page: 1280px;
+  --container-page: 1440px;
 }
 
 @layer base {
@@ -69,6 +69,11 @@
   option {
     background-color: var(--color-background);
     color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: #ffffff;
   }
 
   :focus-visible {

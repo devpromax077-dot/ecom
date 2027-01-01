@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 export default function SearchPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   return (
     <>
-      <PageIntro wide title="Search" text="Find products by name, keyword or SKU." />
-      <Container className="max-w-[1760px] pt-10 pb-24">
+      <PageIntro title="Search" text="Find products by name, keyword or SKU." />
+      <Container className="pt-7 pb-16">
         <Suspense fallback={<ListingSkeleton />}>
           <SearchResults searchParams={searchParams} />
         </Suspense>
@@ -35,7 +35,7 @@ async function SearchResults({ searchParams }: { searchParams: Promise<RawSearch
 
   if (!q) {
     return (
-      <form action="/search" method="get" role="search" className="flex max-w-xl gap-3">
+      <form action="/search" method="get" role="search" className="mx-auto flex max-w-xl gap-3">
         <label htmlFor="search-term" className="sr-only">
           Search products
         </label>

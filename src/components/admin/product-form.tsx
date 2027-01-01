@@ -534,7 +534,7 @@ export function ProductForm({
           onChange={(images) => update("images", images)}
           max={10}
           error={fieldError("images")}
-          hint="JPEG, PNG or WebP, up to 5 MB. The first image is the main one shown in listings."
+          hint="Use 4:5 portrait photos, for example 1200 by 1500 pixels. JPEG, PNG or WebP, up to 5 MB. The first image is the main one shown in listings."
         />
       </Section>
 

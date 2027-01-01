@@ -52,14 +52,7 @@ export default async function BlogCategoryPage({ params, searchParams }: Props) 
           { name: category.name, path: `/blog/category/${category.slug}` },
         ])}
       />
-      <PageIntro
-        title={category.name}
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Blog", href: "/blog" },
-          { label: category.name },
-        ]}
-      />
+      <PageIntro title={category.name} />
       <Container className="py-12 lg:py-16">
         <Suspense fallback={<ListingSkeleton />}>
           <CategoryListing slug={category.slug} searchParams={searchParams} />

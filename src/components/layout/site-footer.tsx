@@ -6,8 +6,8 @@ import { SocialLinks } from "./social-links";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-primary mt-24 pb-20 text-white lg:pb-0 [&_:focus-visible]:outline-white">
-      <Container className="grid max-w-[1760px] gap-x-10 gap-y-14 py-16 lg:grid-cols-[1.3fr_2.7fr] lg:py-20 xl:gap-x-20">
+    <footer className="bg-primary mt-16 pb-20 text-white lg:pb-0 [&_:focus-visible]:outline-white">
+      <Container className="grid gap-x-10 gap-y-14 py-16 lg:grid-cols-[1.3fr_2.7fr] lg:py-20 xl:gap-x-20">
         <div>
           <Link href="/" aria-label={`${site.name} home`} className="inline-flex">
             <BrandMark variant="light" className="h-44 lg:h-52" />
@@ -54,7 +54,7 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-background/25 border-t">
-        <Container className="text-background max-w-[1760px] py-7 text-sm">
+        <Container className="text-background py-7 text-sm">
           © {site.name}. All rights reserved.
         </Container>
       </div>

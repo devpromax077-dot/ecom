@@ -96,7 +96,7 @@ export function PurchasePanel({
       {canBuy ? (
         <div className="flex items-center gap-4">
           <span className="text-ink text-sm font-semibold">Quantity</span>
-          <div className="rounded-control border-line inline-flex items-center border">
+          <div className="rounded-control border-line inline-flex items-center overflow-hidden border">
             <button
               type="button"
               onClick={() => setQuantity(Math.max(1, shownQuantity - 1))}
@@ -130,7 +130,7 @@ export function PurchasePanel({
           type="button"
           onClick={onBuy}
           disabled={!canBuy}
-          className="bg-ink hover:bg-primary rounded-control h-14 w-full font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-rose hover:bg-rose-hover rounded-control h-14 w-full font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {canBuy ? "Buy now" : "Out of stock"}
         </button>
@@ -138,7 +138,7 @@ export function PurchasePanel({
           <button
             type="button"
             onClick={onAdd}
-            className="border-ink text-ink hover:bg-petal rounded-control h-14 w-full border bg-white font-semibold transition-colors"
+            className="border-primary text-primary hover:bg-petal rounded-control h-14 w-full border bg-white font-semibold transition-colors"
           >
             Add to cart
           </button>

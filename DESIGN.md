@@ -2,7 +2,7 @@
 
 Direction: **Routine-first.** The store's organising idea is the five-step routine (Cleanse, Tone, Treat, Moisturise, Protect). Shoppers see products as steps they can complete, not as an endless grid.
 
-Look: blush pages with white cards, near-black buttons, burgundy accents, square corners, large studio product shots. The name, tagline, logo colours and background are the owner's. The layout follows a reference the owner chose; copy and images are our own.
+Look: blush pages with white cards, dark pink buttons, burgundy accents, soft rounded corners, large studio product shots. The name, tagline, logo colours and background are the owner's. The layout follows a reference the owner chose; copy and images are our own.
 
 ## Colour
 
@@ -12,8 +12,8 @@ Look: blush pages with white cards, near-black buttons, burgundy accents, square
 | primary       | #851133                | logo, links, accents, homepage strip                     |
 | primary-hover | #690C27                | hover and pressed primary                                |
 | leaf          | #7C963A                | the leaves in the logo only: too light for text on blush |
-| rose          | #B0305C, hover #8F2249 | main homepage button                                     |
-| ink           | #1C1A19                | headings, body text, primary buttons                     |
+| rose          | #B0305C, hover #8F2249 | main buttons                                             |
+| ink           | #1C1A19                | headings, body text                                      |
 | accent        | #F2B441                | badges (always with ink text)                            |
 | petal         | #F6E9E5                | hover fills, image placeholders                          |
 | surface       | #F4E6E1                | panels and alternating sections                          |
@@ -38,9 +38,11 @@ Every text pairing is at least 4.5:1 (WCAG AA), on white and on blush.
 
 ## Space, shape, elevation
 
-- 4px base scale. Section padding 64px on mobile, 96px on desktop. Container max 1280px; 1760px for the header, footer and homepage.
-- Radius: 2px controls and cards, full circles for step numbers.
-- Shadows: `sm` for cards at rest, `md` on hover. Ink-tinted, low opacity.
+- 4px base scale. Section padding 64px on mobile, 96px on desktop. Every page, the header and the footer share one 1440px container.
+- Product and collection pictures: 4:5 portrait (for example 1200 by 1500px). Small thumbnails crop to a square.
+- Listing pages: centred title, no breadcrumb trail, bundles banner on the left (wide screens only), then a toolbar with view buttons (one per row, standard, small), sort and a Filter panel (product types, routine step, price, stock). The chosen view is remembered on the device.
+- Radius: 12px controls, 18px cards and panels, full circles and pills for icons and badges.
+- Shadows: `sm` for cards at rest, `md` on hover. Burgundy-tinted, low opacity. Cards and panels are white with a shadow, not an outline.
 
 ## Components (M1)
 

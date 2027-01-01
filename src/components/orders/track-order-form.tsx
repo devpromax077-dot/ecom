@@ -39,7 +39,7 @@ export function TrackOrderForm() {
       <form
         onSubmit={onSubmit}
         noValidate
-        className="border-line rounded-card grid max-w-xl gap-5 border p-6"
+        className="rounded-card grid max-w-xl gap-5 bg-white p-6 shadow-sm sm:p-8"
       >
         <Field
           id="number"

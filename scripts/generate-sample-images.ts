@@ -6,21 +6,21 @@
  *   npm run images:samples
  * The output is committed. Re-run only when the sample products or bundles change.
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { SAMPLE_BUNDLES, SAMPLE_PRODUCTS, sampleImagePath } from "../src/server/seed/data";
 
-const SIZE = 1000;
+/** Product photos across the shop are 4:5 portraits. */
+const WIDTH = 1000;
+const HEIGHT = 1250;
 const OUT_DIR = path.join(process.cwd(), "public", "samples");
-const BRAND = "SAMIORA";
 
 const INK = "#1C1A19";
-const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Arial, Helvetica, sans-serif";
 
 /** Tint of the liquid or label band. One per product, repeating. */
-const TINTS = ["#E9A9B4", "#E7B98A", "#B9CFB4", "#E3A0A0", "#C9B5DA", "#EBCB86"];
+const TINTS = ["#E6A9B0", "#EBC9A4", "#BFCB9F", "#DE9AA2", "#D5BACB", "#EED6A6"];
 
 type Kind = "pump" | "bottle" | "dropper" | "jar" | "tube" | "tall";
 
@@ -46,9 +46,11 @@ const HALF_WIDTH: Record<Kind, number> = {
 
 /** Shared gradients: metal, soft plastic, and the light that rounds a flat shape into a cylinder. */
 const DEFS = `<defs>
-  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#F5F5F5"/><stop offset="0.72" stop-color="#F1F1F1"/>
-    <stop offset="0.8" stop-color="#E4E4E4"/><stop offset="1" stop-color="#F4F4F4"/>
+  <radialGradient id="wall" cx="0.5" cy="0.45" r="0.75">
+    <stop offset="0" stop-color="#FDF6F3"/><stop offset="1" stop-color="#F1DAD2"/>
+  </radialGradient>
+  <linearGradient id="plinth" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E3C0B5"/><stop offset="0.3" stop-color="#F6E3DC"/><stop offset="1" stop-color="#DDB6AA"/>
   </linearGradient>
   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#8A5A1C"/><stop offset="0.2" stop-color="#F3D38B"/>
@@ -75,6 +77,20 @@ function labelLines(name: string): string[] {
   return words.length <= 3 ? words : [words.slice(0, -2).join(" "), ...words.slice(-2)];
 }
 
+/** The shop's own wordmark, taken from the logo file, centred on x = 0 with its base at y. */
+let wordmarkArt = "";
+async function loadWordmark() {
+  const logo = await readFile(path.join(process.cwd(), "public", "brand", "logo.svg"), "utf8");
+  // The logo's groups are, in order: emblem, name, "By Sam", tagline.
+  const groups = logo.match(/<g>[\s\S]*?<\/g>/g) ?? [];
+  if (groups.length !== 4) throw new Error("Unexpected logo structure");
+  wordmarkArt = groups[1]!;
+}
+function wordmark(y: number, width: number): string {
+  const scale = width / 427;
+  return `<g transform="translate(${-526.5 * scale} ${y - 517 * scale}) scale(${scale})">${wordmarkArt}</g>`;
+}
+
 /** Brand, rule and product name, centred on x = 0 with the brand's baseline at y. */
 function label(name: string, y: number, width: number): string {
   const lines = labelLines(name);
@@ -87,7 +103,7 @@ function label(name: string, y: number, width: number): string {
     )
     .join("");
   return (
-    `<text x="0" y="${y}" text-anchor="middle" font-family="${SERIF}" font-size="${width / 6}" letter-spacing="3" fill="${INK}">${BRAND}</text>` +
+    wordmark(y, width * 0.92) +
     `<rect x="-22" y="${y + 18}" width="44" height="2" fill="${INK}" fill-opacity="0.6"/>` +
     text
   );
@@ -111,7 +127,7 @@ function pumpTop(y: number): string {
   return (
     rect(-13, y - 150, 26, 80, 4, "url(#white)") +
     `<path d="M-40,${y - 172} q0,-14 14,-14 h52 q14,0 14,14 v26 h-80 Z" fill="url(#white)"/>` +
-    `<path d="M-34,${y - 184} h-66 q-26,2 -34,20 l12,4 q8,-8 24,-8 h64 Z" fill="#ECECEC"/>` +
+    `<path d="M-34,${y - 184} h-66 q-26,2 -34,20 l12,4 q8,-8 24,-8 h64 Z" fill="#DCD6D3"/>` +
     rect(-46, y - 84, 92, 82, 6, "url(#gold)")
   );
 }
@@ -179,11 +195,14 @@ function placed(kind: Kind, tint: string, name: string, x: number, y: number, sc
   };
 }
 
-function frame(items: ReturnType<typeof placed>[]): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
+function frame(items: ReturnType<typeof placed>[], base: number, plinth: number): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   ${DEFS}
-  <rect width="${SIZE}" height="${SIZE}" fill="url(#wall)"/>
-  ${items.map((item) => item.shadow).join("")}
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#wall)"/>
+  <path d="M${500 - plinth},${base} v${HEIGHT - base} h${plinth * 2} v-${HEIGHT - base} Z" fill="url(#plinth)"/>
+  <ellipse cx="500" cy="${base}" rx="${plinth}" ry="${plinth * 0.13}" fill="#FBEFEA"/>
+  <clipPath id="top"><ellipse cx="500" cy="${base}" rx="${plinth}" ry="${plinth * 0.13}"/></clipPath>
+  <g clip-path="url(#top)">${items.map((item) => item.shadow).join("")}</g>
   ${items.map((item) => item.body).join("")}
 </svg>`;
 }
@@ -193,20 +212,24 @@ function tintFor(index: number): string {
 }
 
 function productSvg(index: number, kind: Kind, name: string): string {
-  return frame([placed(kind, tintFor(index), name, 500, 820, kind === "jar" ? 1.2 : 1.05)]);
+  return frame(
+    [placed(kind, tintFor(index), name, 500, 1065, kind === "jar" ? 1.5 : 1.35)],
+    1060,
+    370,
+  );
 }
 
 /** A bundle shows its real component products side by side. */
 function bundleSvg(components: ReadonlyArray<{ slug: string }>): string {
-  const step = 700 / components.length;
+  const step = 780 / components.length;
   const items = components.map((component, i) => {
     const index = SAMPLE_PRODUCTS.findIndex((product) => product.slug === component.slug);
     const product = SAMPLE_PRODUCTS[index]!;
     const kind = kindFor(product.collections);
     const x = 500 + (i - (components.length - 1) / 2) * step * 1.08;
-    return placed(kind, tintFor(index), product.name, x, 800, kind === "jar" ? 0.72 : 0.95);
+    return placed(kind, tintFor(index), product.name, x, 1065, kind === "jar" ? 0.8 : 1.1);
   });
-  return frame(items);
+  return frame(items, 1060, 465);
 }
 
 function kindFor(collections: ReadonlyArray<string>): Kind {
@@ -219,13 +242,14 @@ function kindFor(collections: ReadonlyArray<string>): Kind {
 
 async function writeImage(slug: string, svg: string): Promise<string> {
   const file = `${slug}.webp`;
-  const bytes = await sharp(Buffer.from(svg)).webp({ quality: 88, effort: 5 }).toBuffer();
+  const bytes = await sharp(Buffer.from(svg)).webp({ quality: 92, effort: 5 }).toBuffer();
   await writeFile(path.join(OUT_DIR, file), bytes);
   return file;
 }
 
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
+  await loadWordmark();
 
   const lines: string[] = [];
   let count = 0;
@@ -251,7 +275,7 @@ async function main() {
     "# Sample images",
     "",
     "Every image in this folder is a placeholder generated by `scripts/generate-sample-images.ts`.",
-    "They are drawn from simple shapes and contain no photographs, logos, or third-party artwork.",
+    "They are drawn from simple shapes with the shop's own wordmark. No photographs or third-party artwork.",
     "Replace them with approved product photography before launch.",
     "",
     "Served at `/samples/<file>`, referenced by `sampleImagePath()` in `src/server/seed/data.ts`.",

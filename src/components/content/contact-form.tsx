@@ -52,7 +52,11 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid max-w-xl gap-5">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="rounded-card grid gap-5 bg-white p-6 shadow-sm sm:p-8"
+    >
       <Field id="name" label="Name" error={fieldErrors.name}>
         <input id="name" name="name" autoComplete="name" required className={inputClass} />
       </Field>

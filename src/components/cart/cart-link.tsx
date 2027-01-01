@@ -33,18 +33,16 @@ export function CartLink({ variant = "header" }: { variant?: "header" | "tab" })
     <Link
       href="/cart"
       aria-label={shown ? `Cart, ${count} items` : "Cart"}
-      className="bg-ink hover:bg-primary rounded-control inline-flex h-11 min-w-11 items-center justify-center gap-2.5 px-3 text-white transition-colors sm:ml-1 xl:px-4"
+      className="bg-primary hover:bg-primary-hover rounded-control inline-flex h-11 min-w-11 items-center justify-center gap-2.5 px-3 text-white transition-colors sm:ml-1 xl:px-4"
     >
-      <span className="relative inline-flex">
-        <BagIcon />
-        {shown ? <CountBadge>{shown}</CountBadge> : null}
-      </span>
+      <BagIcon />
+      {shown ? <CountBadge plain>{shown}</CountBadge> : null}
     </Link>
   );
 }
 
 /** The badge pops whenever its count changes, which is the add-to-cart feedback. */
-function CountBadge({ children }: { children: string }) {
+function CountBadge({ children, plain = false }: { children: string; plain?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -65,7 +63,11 @@ function CountBadge({ children }: { children: string }) {
     <span
       ref={ref}
       aria-hidden="true"
-      className="bg-primary absolute -top-2 -right-2.5 grid min-w-5 place-items-center rounded-full px-1 text-[11px] leading-5 font-bold text-white"
+      className={
+        plain
+          ? "inline-block text-sm font-bold text-white tabular-nums"
+          : "bg-primary absolute -top-2.5 -right-3 grid min-w-4.5 place-items-center rounded-full px-1 text-[11px] leading-4.5 font-bold text-white"
+      }
     >
       {children}
     </span>

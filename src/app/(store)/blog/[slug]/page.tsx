@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/store/json-ld";
 import { Container } from "@/components/ui/container";
 import { MarkdownBody } from "@/components/content/markdown-body";
 import { PostCardView, formatPostDate } from "@/components/content/post-card";
-import type { Crumb } from "@/components/store/breadcrumbs";
 import { getPublishedPost, getRelatedPosts } from "@/server/queries/content";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
@@ -40,22 +39,16 @@ export default async function ArticlePage({ params }: Props) {
   if (!post) notFound();
   const related = await getRelatedPosts(post.id, post.categoryId);
 
-  const crumbs: Crumb[] = [
-    { label: "Home", href: "/" },
-    { label: "Blog", href: "/blog" },
-  ];
   const breadcrumbItems = [
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog" },
   ];
   if (post.category) {
-    crumbs.push({ label: post.category.name, href: `/blog/category/${post.category.slug}` });
     breadcrumbItems.push({
       name: post.category.name,
       path: `/blog/category/${post.category.slug}`,
     });
   }
-  crumbs.push({ label: post.title });
   breadcrumbItems.push({ name: post.title, path: `/blog/${post.slug}` });
 
   return (
@@ -73,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
         }}
       />
       <JsonLd data={breadcrumbJsonLd(breadcrumbItems)} />
-      <PageIntro title={post.title} text={post.excerpt || undefined} crumbs={crumbs} />
+      <PageIntro title={post.title} text={post.excerpt || undefined} />
       <Container className="py-12 lg:py-16">
         <p className="text-muted text-sm">
           {formatPostDate(post.publishedAt)} · {post.readMinutes} min read

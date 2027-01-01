@@ -23,7 +23,7 @@ export default async function RegisterPage({
 
   return (
     <Container className="py-12 lg:py-16">
-      <div className="mx-auto max-w-md">
+      <div className="rounded-card mx-auto max-w-lg bg-white p-6 shadow-sm sm:p-10">
         <h1 className="text-h1">Create an account</h1>
         <p className="text-muted mt-3">
           Keep your cart and orders in one place. Guest checkout stays open.

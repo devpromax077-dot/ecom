@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/content/contact-form";
+import { HelpAside } from "@/components/content/help-aside";
 import { PageIntro } from "@/components/store/page-intro";
 import { Container } from "@/components/ui/container";
 
@@ -15,10 +16,10 @@ export default function ContactPage() {
       <PageIntro
         title="Contact"
         text="Questions about a product, a routine or an order? Send us a note and include your order number if you have one."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
-      <Container className="py-12 lg:py-16">
+      <Container className="grid items-start gap-6 py-10 lg:grid-cols-[1.6fr_1fr] lg:gap-8 lg:py-14">
         <ContactForm />
+        <HelpAside />
       </Container>
     </>
   );

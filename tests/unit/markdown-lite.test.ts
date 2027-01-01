@@ -5,6 +5,7 @@ import {
   parseInline,
   plainText,
   readingMinutes,
+  splitSections,
 } from "@/lib/markdown-lite";
 
 describe("parseBlocks", () => {
@@ -89,5 +90,20 @@ describe("plainText and reading time", () => {
   it("estimates reading time at about 200 words a minute, minimum one minute", () => {
     expect(readingMinutes("Short text.")).toBe(1);
     expect(readingMinutes(Array.from({ length: 500 }, () => "word").join(" "))).toBe(3);
+  });
+});
+
+describe("splitSections", () => {
+  it("separates the intro from each question and its answer", () => {
+    expect(
+      splitSections("Hello.\r\n\r\n## How do I pay?\r\n\r\nIn cash.\r\n### Note\r\nYes."),
+    ).toEqual({
+      intro: "Hello.",
+      sections: [{ title: "How do I pay?", body: "In cash.\n### Note\nYes." }],
+    });
+  });
+
+  it("returns no sections for a page without headings", () => {
+    expect(splitSections("Just text.")).toEqual({ intro: "Just text.", sections: [] });
   });
 });

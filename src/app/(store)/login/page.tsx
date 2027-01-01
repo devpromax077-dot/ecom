@@ -25,7 +25,7 @@ export default async function LoginPage({
 
   return (
     <Container className="py-12 lg:py-16">
-      <div className="mx-auto max-w-md">
+      <div className="rounded-card mx-auto max-w-lg bg-white p-6 shadow-sm sm:p-10">
         <h1 className="text-h1">Sign in</h1>
         <p className="text-muted mt-3">Your saved cart and order history are waiting for you.</p>
         <div className="mt-8">

@@ -14,7 +14,7 @@ const iconLink =
 export function SiteHeader() {
   return (
     <header className="border-divider bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
-      <Container className="flex h-16 max-w-[1760px] items-center justify-between gap-4 lg:h-20">
+      <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
         <div className="flex items-center">
           <Link
             href="/"

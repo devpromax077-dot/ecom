@@ -12,7 +12,7 @@ export function formatPostDate(iso: string): string {
 
 export function PostCardView({ post }: { post: PostCard }) {
   return (
-    <article className="border-line rounded-card group hover:border-primary flex h-full flex-col gap-3 border bg-white p-6 transition-colors">
+    <article className="rounded-card group flex h-full flex-col gap-3 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md">
       {post.category ? (
         <p className="text-primary text-xs font-semibold tracking-wider uppercase">
           {post.category.name}

@@ -19,7 +19,7 @@ export function CartView() {
 
   if (cart.lines.length === 0) {
     return (
-      <div className="border-line rounded-card mt-10 border p-10 text-center">
+      <div className="rounded-card mt-8 bg-white p-10 text-center shadow-sm">
         <p className="text-ink text-lg font-semibold">Your cart is empty.</p>
         <p className="text-muted mt-2">Find a routine that suits your skin and add it here.</p>
         <div className="mt-6">
@@ -57,9 +57,9 @@ export function CartView() {
   }
 
   return (
-    <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+    <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
       <section aria-label="Items in your cart" className="min-w-0">
-        <ul className="divide-divider divide-y">
+        <ul className="divide-divider rounded-card divide-y bg-white px-4 shadow-sm sm:px-6">
           {pricing.lines.map((line) => {
             const key = lineKey(line);
             const maxQuantity = Math.min(MAX_QUANTITY, Math.max(line.available, 0));
@@ -96,7 +96,7 @@ export function CartView() {
                     </p>
                   ) : null}
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:justify-start">
-                    <div className="rounded-control border-line inline-flex items-center border">
+                    <div className="rounded-control border-line inline-flex items-center overflow-hidden border">
                       <button
                         type="button"
                         onClick={() => cart.setQuantity(key, line.quantity - 1)}
@@ -135,7 +135,7 @@ export function CartView() {
       </section>
 
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-label="Order summary">
-        <div className="border-line rounded-card space-y-5 border p-4 sm:p-6">
+        <div className="rounded-card space-y-5 bg-white p-5 shadow-sm sm:p-6">
           {freeShipping ? (
             <div>
               <p className="text-ink text-sm font-semibold">
@@ -145,7 +145,7 @@ export function CartView() {
               </p>
               <div className="bg-divider mt-3 h-2 overflow-hidden rounded-full" aria-hidden="true">
                 <div
-                  className="bg-accent h-full transition-[width] duration-500"
+                  className="bg-rose h-full transition-[width] duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>

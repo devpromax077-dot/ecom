@@ -21,7 +21,6 @@ export default function BlogPage({ searchParams }: Props) {
       <PageIntro
         title="Blog"
         text="Routine guides and ingredient notes, written to be read in a few minutes."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
       />
       <Container className="py-12 lg:py-16">
         <Suspense fallback={<ListingSkeleton />}>

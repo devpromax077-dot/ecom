@@ -16,5 +16,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const page = await getPublishedPage("shipping-policy");
   if (!page) notFound();
-  return <StaticPageView page={page} crumb="Shipping policy" />;
+  return <StaticPageView page={page} />;
 }

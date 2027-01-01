@@ -20,11 +20,10 @@ export default function TopSellingPage({
   return (
     <>
       <PageIntro
-        wide
         title="Top selling"
         text="The products shoppers order most, with our team's picks alongside."
       />
-      <Container className="max-w-[1760px] pt-10 pb-24">
+      <Container className="pt-7 pb-16">
         <Suspense fallback={<ListingSkeleton />}>
           <ListingView
             basePath="/top-selling"

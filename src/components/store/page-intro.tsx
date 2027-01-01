@@ -1,24 +1,11 @@
 import { Container } from "@/components/ui/container";
-import { Breadcrumbs, type Crumb } from "./breadcrumbs";
 
-export function PageIntro({
-  title,
-  text,
-  crumbs,
-  wide = false,
-}: {
-  title: string;
-  text?: string;
-  crumbs?: Crumb[];
-  /** Match the wide product grid used on listing pages. */
-  wide?: boolean;
-}) {
+export function PageIntro({ title, text }: { title: string; text?: string }) {
   return (
-    <header className="bg-background border-divider border-b">
-      <Container className={`py-10 lg:py-14 ${wide ? "max-w-[1760px]" : ""}`}>
-        {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-        <h1 className="text-h1 mt-4 max-w-3xl">{title}</h1>
-        {text ? <p className="text-muted mt-3 max-w-prose">{text}</p> : null}
+    <header>
+      <Container className="flex flex-col items-center pt-6 pb-2 text-center lg:pt-8">
+        <h1 className="text-h1 max-w-3xl">{title}</h1>
+        {text ? <p className="text-muted mt-2 max-w-prose">{text}</p> : null}
       </Container>
     </header>
   );

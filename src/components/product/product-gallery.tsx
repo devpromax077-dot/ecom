@@ -9,7 +9,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div className="space-y-4">
-      <div className="rounded-card bg-petal relative aspect-square overflow-hidden">
+      <div className="rounded-card bg-petal relative aspect-4/5 overflow-hidden">
         {current ? (
           <StoreImage
             src={current}
@@ -28,7 +28,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
                 onClick={() => setIndex(position)}
                 aria-label={`Show photo ${position + 1}`}
                 aria-pressed={position === index}
-                className={`rounded-control bg-petal relative block aspect-square w-full overflow-hidden border-2 ${
+                className={`rounded-control bg-petal relative block aspect-4/5 w-full overflow-hidden border-2 ${
                   position === index ? "border-primary" : "border-transparent"
                 }`}
               >
